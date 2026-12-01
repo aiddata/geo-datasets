@@ -3,6 +3,7 @@
     "public": true,
     "is_global": false,
     "name": "atlasofurbanexpansion2016_urban_edge_t2",
+    "name_field": "City Name",
     "short_name": "Atlas of Urban Expansion 2016: Urban Edge 2000",
     "path": "/data/boundaries/atlasofurbanexpansion/2016/urban_edge_t2.geojson",
     "file_extension": ".geojson",

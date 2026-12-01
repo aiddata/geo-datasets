@@ -27,6 +27,7 @@ Communes,Commune
 Communities,Community
 community,Community
 Constituencies,Constituency
+constituencies,Constituency
 Constituency,Constituency
 Contiguous Regions,Economic Region
 Counties,County
@@ -57,6 +58,7 @@ Division,Division
 Divisional Secretariat,Divisional Secretariat
 Divisions,Division
 Dzongdeys,District
+Départements,Department
 Enumeration Area,Enumeration Area
 Enumeration Areas,Enumeration Area
 Estados,State
@@ -138,6 +140,7 @@ Shahrestan,County
 "Si, Kun (districts and city districts)",City or County
 "soum, düüregs",District
 State,State
+State / Union Territory,State or Union Territory
 States,State
 states,State
 States and Territories,State or Territory
