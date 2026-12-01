@@ -8,6 +8,8 @@ import shapely
 
 from data_manager import BaseDatasetConfiguration, Dataset, get_config
 
+import level_names
+
 
 class geoBoundariesDownloadConfiguration(BaseDatasetConfiguration):
     gb_version: str
@@ -45,6 +47,7 @@ class geoBoundariesDownloadDataset(Dataset):
         self.releases_url = "https://www.geoboundaries.org/api/releases"
         self.api_url = f"https://www.geoboundaries.org/api/{config.gb_version}/gbOpen/ALL/ALL/"
         self.ingest_dir = Path(config.ingest_dir)
+        self.level_names = None  # level_names.Result, set by name_levels()
 
     def resolve_release(self):
         """Look up the release's real version number and snapshot hash."""
@@ -77,6 +80,8 @@ class geoBoundariesDownloadDataset(Dataset):
         response.raise_for_status()
         api_data = response.json()
 
+        self.name_levels(api_data)
+
         if self.dl_iso3_list:
             dl_items = [i for i in api_data if i["boundaryISO"] in self.dl_iso3_list]
         else:
@@ -86,6 +91,35 @@ class geoBoundariesDownloadDataset(Dataset):
         logger.info(f"Found {len(dl_items)} items to download")
 
         return [(i,) for i in dl_items]
+
+    def name_levels(self, api_data: list):
+        """Name every country's levels from the full index (see level_names.py)."""
+        logger = self.get_logger()
+
+        self.level_names = level_names.build(
+            api_data,
+            level_names.load_tables(),
+            label=f"geoBoundaries {self.release_version} boundaryCanonical",
+        )
+        named = sum(1 for r in self.level_names.rows.values() if r["name"])
+        logger.info(f"Named {named} of {len(self.level_names.rows)} levels")
+
+        # Neither stops the run: unmapped levels get no name until crosswalk.csv
+        # is updated, and changed counts may mean an override no longer fits.
+        if self.level_names.unmapped:
+            listed = "; ".join(
+                f"{canonical!r} ({', '.join(where)})"
+                for canonical, where in sorted(self.level_names.unmapped.items())
+            )
+            logger.warning(
+                f"{len(self.level_names.unmapped)} boundaryCanonical values are not in "
+                f"level_names_data/crosswalk.csv, so those levels have no name: {listed}"
+            )
+        if self.level_names.recount:
+            logger.warning(
+                "Overrides or flags were checked against a different number of units; "
+                "confirm they still apply: " + "; ".join(self.level_names.recount)
+            )
 
     def dl_gb_item(self, item: dict):
         logger = self.get_logger()
@@ -169,6 +203,13 @@ class geoBoundariesDownloadDataset(Dataset):
         iso3 = item["boundaryISO"]
         fc_type = item["boundaryType"]
 
+        # geoBoundaries' own fields, plus a clean English name for the level
+        # (e.g. "District" where boundaryCanonical is "wuleswali") and its source
+        other = item.copy()
+        level = self.level_names.rows.get((iso3, fc_type)) if self.level_names else None
+        other["levelName"] = (level["name"] or None) if level else None
+        other["levelNameSource"] = (level["source"] or None) if level else None
+
         return {
             "active": False,
             "public": True,
@@ -189,7 +230,7 @@ class geoBoundariesDownloadDataset(Dataset):
             ),
             "source_name": "geoBoundaries",
             "source_url": "geoboundaries.org",
-            "other": item.copy(),
+            "other": other,
             "ingest_src": "geoquery_automated",
             "is_global": False,
             # GeoQuery docs match ^gb_v\d+_<iso3>$ to group releases of a country on one page
