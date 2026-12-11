@@ -1,4 +1,4 @@
-download_url = "https://datadownload-production.s3.us-east-1.amazonaws.com/WCMC_043_GlobalCH_Drilldown_IFCPS6_2025.zip"
+download_url = "https://datadownload-production.s3.us-east-1.amazonaws.com/WCMC_043_GlobalCH_Basic_IFCPS6_2025.zip"
 
 raw_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/critical_habitats/2025"
 output_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/datasets/critical_habitats/2025"
@@ -22,7 +22,7 @@ directory = "datasets/critical_habitats"
 [deploy]
 deployment_name = "Critical Habitats"
 image_tag = "083d531"
-version = 11
+version = 12
 flow_file_name = "main"
 flow_name = "critical_habitats"
 work_pool = "geodata"
