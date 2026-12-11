@@ -39,7 +39,6 @@
     "variable_description": "IGBP Land Cover Type Classification",
     "mapped": true,
     "mappings": {
-        "water": 0,
         "evergreen_needleleaf_forest": 1,
         "evergreen_broadleaf_forest": 2,
         "deciduous_needleleaf_forest": 3,
@@ -52,12 +51,12 @@
         "grasslands": 10,
         "permanent_wetlands": 11,
         "croplands": 12,
-        "urban_and_builtup": 13,
+        "urban_and_builtup_lands": 13,
         "cropland_natural_vegetation_mosaic": 14,
-        "snow_and_ice": 15,
-        "barren_or_sparsely_vegetated": 16,
-        "unclassified": 254,
-        "fill_value": 255
+        "permanent_snow_and_ice": 15,
+        "barren": 16,
+        "water_bodies": 17,
+        "unclassified": 255
     },
     "citation": "Friedl, M., Sulla-Menashe, D. (2022). MODIS/Terra+Aqua Land Cover Type Yearly L3 Global 500m SIN Grid V061. NASA EOSDIS Land Processes Distributed Active Archive Center. https://doi.org/10.5067/MODIS/MCD12Q1.061",
     "source_url": "https://lpdaac.usgs.gov/products/mcd12q1v061/",
