@@ -1,0 +1,31 @@
+{
+    "active": false,
+    "public": true,
+    "is_global": true,
+    "name": "priogrid",
+    "short_name": "PRIO-GRID",
+    "path": "/data/boundaries/priogrid/priogrid_land.gpkg",
+    "file_extension": ".gpkg",
+    "file_mask": "None",
+    "title": "PRIO-GRID 0.5 Degree Land Grid Cells",
+    "description": "PRIO-GRID's 64,818 land cells: a global grid of 0.5 x 0.5 degree (~55km) cells with PRIO-GRID cell ids, for joining to PRIO-GRID data.",
+    "details": "Cells are built from PRIO-GRID's definition (720 columns x 360 rows, gid = (row - 1) * 720 + col, numbered from the bottom-left cell at -180, -90, east and then north) and match PRIO-GRID's own cell file. Only PRIO-GRID's land cells are included: those with land in PRIO-GRID v2's landarea variable (from CShapes). Each cell has its gid, col, row, center coordinates (xcoord, ycoord) and land area in km2 (landarea).",
+    "tags": [
+        "prio",
+        "priogrid",
+        "grid",
+        "conflict"
+    ],
+    "citation": "Tollefsen, A. F., Strand, H. & Buhaug, H. (2012). PRIO-GRID: A unified spatial data structure. Journal of Peace Research, 49(2), 363-374. https://doi.org/10.1177/0022343311431287",
+    "source_name": "Peace Research Institute Oslo (PRIO)",
+    "source_url": "https://grid.prio.org",
+    "license": "ODC-By-1.0",
+    "license_url": "https://github.com/prio-data/priogrid/blob/master/LICENSE.md",
+    "other": {},
+    "spatial_extent": "POLYGON ((-180 -90, 180 -90, 180 90, -180 90, -180 -90))",
+    "ingest_src": null,
+    "group_name": "priogrid",
+    "group_title": "PRIO-GRID",
+    "group_class": "parent",
+    "group_level": null
+}
