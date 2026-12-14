@@ -1,0 +1,27 @@
+output_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/boundaries/geoboundaries_ocha"
+ingest_dir = "/data/boundaries/geoboundaries_ocha"
+
+# Comma-separated ISO3 codes (e.g. "AFG,GHA"); empty = all countries
+dl_iso3_list = ""
+
+skip_existing = true
+
+
+[run]
+max_workers = 20
+log_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/boundaries/geoboundaries_ocha/logs"
+
+
+[repo]
+url = "https://github.com/aiddata/geo-datasets.git"
+branch = "master"
+directory = "datasets/geoboundaries_ocha"
+
+
+[deploy]
+deployment_name = "geoBoundariesOCHA"
+image_tag = "935f288"
+version = 1
+flow_file_name = "main"
+flow_name = "geoBoundariesOCHA_flow"
+work_pool = "geodata"
