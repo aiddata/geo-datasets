@@ -28,7 +28,34 @@ data COG to `<raw_dir>/<collection>/`, and writes it to
 `s5p_<gas>_<YYYYMM>.tif` (monthly). The source files are int16 with a scale
 and offset (e.g. CH4 = 1650 + 0.05 × value), so each is rewritten as a
 float32 COG in physical units with NaN nodata. Nothing else changes: same grid,
-no resampling. SO2 keeps its negative values (retrieval noise around zero).
+no resampling.
+
+Zero and negative values:
+
+- **NO2, SO2, HCHO** are column densities. Zero and negative values are genuine
+  (retrieval noise around zero) and are kept: dropping them would bias
+  averages high, as VITO's
+  [ATBD](https://docs.terrascope.be/DataProducts/Sentinel-5P/ATBD/VITO_S5P_ATBD_L3_atm_products_V1_3.pdf)
+  notes.
+- **CO, CH4** are mixing ratios (ppbv), which can't be zero or negative, so
+  values <= 0 are set to nodata (`POSITIVE_ONLY`). CO uses 0 for some cells
+  without observations; CH4 has none after its offset.
+
+Upstream quirks, noted in the ingest JSON `details` and not otherwise changed:
+
+- NO2 and SO2 have no negative values: VITO sets them to 0, against its own
+  ATBD. About 30% of SO2 cells are 0 at all latitudes, so SO2 averages away
+  from sources are biased high. NO2 zeros are almost all south of 30°S
+  (including Antarctica, where some may be cells without observations).
+- NO2 is capped at 327.66 µmol/m² (the int16 limit at scale 0.01), so the
+  worst hotspots are clipped.
+- HCHO keeps its negatives, but about 1% of cells (mostly 30-60°S) are exactly 0.
+- CH4 includes implausible values that pass VITO's quality filter (down to
+  about 1490 ppbv); CO monthly has a few implausibly high ones (up to about
+  2980 ppbv). Both are kept.
+- Terrascope's CO monthly starts in 2018-04, which is only about 17% covered
+  (Sentinel-5P commissioning). The flow drops monthly items before 2018-05
+  (`FIRST_MONTH`), so all monthly products start in May 2018.
 
 ## Config
 

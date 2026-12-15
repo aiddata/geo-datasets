@@ -29,7 +29,7 @@ directory = "datasets/sentinel5p"
 [deploy]
 deployment_name = "sentinel5p"
 image_tag = "935f288"
-version = 2
+version = 3
 flow_file_name = "main"
 flow_name = "sentinel5p"
 work_pool = "geodata"

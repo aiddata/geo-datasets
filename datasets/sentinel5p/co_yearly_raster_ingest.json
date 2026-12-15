@@ -10,7 +10,7 @@
     "short_name": "CO (Sentinel-5P, yearly)",
     "title": "Carbon monoxide (CO), Yearly - Sentinel-5P",
     "description": "Yearly average column-averaged CO mixing ratio, in parts per billion by volume, from Sentinel-5P TROPOMI on a global 0.05 degree (~5.6km) grid, 2019-2025. CO is a tracer of incomplete combustion, especially fires and biomass burning.",
-    "details": "VITO's Terrascope Level-3 yearly composite (version 2) of the Sentinel-5P OFFL Level-2 product. The source integers are converted to physical units using the published scale and offset; no other processing.",
+    "details": "VITO's Terrascope Level-3 yearly composite (version 2) of the Sentinel-5P OFFL Level-2 product. The source integers are converted to physical units using the published scale and offset. CO is a mixing ratio and can't be zero or negative: the source uses 0 for some cells without valid observations (up to about 35,000 cells a year, mostly north of 30°N), so zero and negative values are set to nodata.",
     "processing_class": "zonal_stats",
     "processing_options": [
         {

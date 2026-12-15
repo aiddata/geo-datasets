@@ -10,7 +10,7 @@
     "short_name": "NO2 (Sentinel-5P, yearly)",
     "title": "Tropospheric nitrogen dioxide (NO2), Yearly - Sentinel-5P",
     "description": "Yearly average tropospheric NO2 vertical column, in µmol/m², from Sentinel-5P TROPOMI on a global 0.02 degree (~2.2km) grid, 2019-2025. NO2 is a proxy for fuel combustion from traffic, power plants and industry.",
-    "details": "VITO's Terrascope Level-3 yearly composite (version 2) of the Sentinel-5P OFFL Level-2 product. The source integers are converted to physical units using the published scale and offset; no other processing.",
+    "details": "VITO's Terrascope Level-3 yearly composite (version 2) of the Sentinel-5P OFFL Level-2 product. The source integers are converted to physical units using the published scale and offset. Negative values are kept as genuine values (retrieval noise around zero), but the source has none: VITO sets them to 0, against its own guidance, so averages over clean areas are biased slightly high. Most zeros are south of 30°S, including Antarctica, where some may be cells without valid observations. The source stores 16-bit integers, so values are capped at 327.66 µmol/m²: the most polluted cells can be higher than shown, which also caps the max.",
     "processing_class": "zonal_stats",
     "processing_options": [
         {

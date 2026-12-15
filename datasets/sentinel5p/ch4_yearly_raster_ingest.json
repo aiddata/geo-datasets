@@ -10,7 +10,7 @@
     "short_name": "CH4 (Sentinel-5P, yearly)",
     "title": "Methane (CH4), Yearly - Sentinel-5P",
     "description": "Yearly average column-averaged dry-air CH4 mixing ratio (XCH4), in parts per billion by volume, from Sentinel-5P TROPOMI on a global 0.05 degree (~5.6km) grid, 2019-2025. CH4 is the second most important greenhouse gas. Coverage has gaps over cloudy, snowy and dark surfaces.",
-    "details": "VITO's Terrascope Level-3 yearly composite (version 2) of the Sentinel-5P OFFL Level-2 product. The source integers are converted to physical units using the published scale and offset; no other processing.",
+    "details": "VITO's Terrascope Level-3 yearly composite (version 2) of the Sentinel-5P OFFL Level-2 product. The source integers are converted to physical units using the published scale and offset. XCH4 is a mixing ratio and can't be zero or negative; any such value would be set to nodata (none occur). As VITO notes, its quality filter lets some implausible values through, e.g. down to about 1490 ppbv; these are kept.",
     "processing_class": "zonal_stats",
     "processing_options": [
         {

@@ -47,6 +47,16 @@ PRODUCTS = {
     "ch4_monthly": ("ch4", "monthly"),
 }
 
+# Gases reported as mixing ratios (ppbv), which can't be zero or negative:
+# values <= 0 are set to nodata (CO uses 0 for cells without observations).
+# The others are column densities, where zero and negative values are genuine
+# (retrieval noise around zero) and are kept.
+POSITIVE_ONLY = {"co", "ch4"}
+
+# monthly items before this are dropped: 2018-04 (CO only) is from Sentinel-5P
+# commissioning and covers only ~17% of the globe
+FIRST_MONTH = "201805"
+
 # item ids look like S5P_OFFL_L3_NO2_TM_20180501_V200
 ITEM_DATE = re.compile(r"_(\d{4})(\d{2})\d{2}_V\d+$")
 
@@ -158,6 +168,8 @@ class Sentinel5P(Dataset):
                 if not m:
                     raise ValueError(f"Unexpected item id {f['id']} in {collection}")
                 label = m.group(1) if period == "yearly" else m.group(1) + m.group(2)
+                if period == "monthly" and label < FIRST_MONTH:
+                    continue
                 items.append((label, f["assets"][asset]["href"], scale, offset, nodata))
             url = next((l["href"] for l in page["links"] if l["rel"] == "next"), None)
 
@@ -223,6 +235,8 @@ class Sentinel5P(Dataset):
                         data = raw.astype("float32") * scale + offset
                         if src_nodata is not None:
                             data[raw == src_nodata] = np.nan
+                        if PRODUCTS[product][0] in POSITIVE_ONLY:
+                            data[data <= 0] = np.nan
                         dst.write(data, 1, window=window)
 
             with self.tmp_to_dst_file(out, make_dst_dir=True, validate_cog=True) as tmp:
