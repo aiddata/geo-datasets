@@ -9,8 +9,8 @@
     "name": "cports_v20_dynamic",
     "short_name": "AidData CPORTS v2.0: Filtered Seaport Values",
     "title": "Monetary value of Chinese-financed seaport developments (CPORTS v2.0)",
-    "description": "Monetary commitment value of Chinese-financed development from AidData's CPORTS Dataset v2.0.",
-    "details": null,
+    "description": "Monetary commitment value (constant 2025 USD) of Chinese state-directed loans and grants for seaport-related projects, 2000-2025, from AidData's CPORTS Dataset v2.0.",
+    "details": "Each record is placed at its port's coordinates. Records that support several ports have one point per port, each carrying that port's share of the commitment, so values add up without double counting. 45 of 385 rows (about $3.9 billion) have no port coordinates and are not included. Use the 'Recommended for Aggregates' filter (True) for totals comparable to AidData's published figures.",
     "other": {
         "outcomes": {
             "value": "Commitment Value"
@@ -232,8 +232,8 @@
         }
     ],
     "mapped": false,
-    "citation": "Goodman, S., Zhang, S., Malik, A.A., Parks, B.C., Hall, J. 2024. AidData's Geospatial Global Chinese Development Finance Dataset. Scientific Data. https://doi.org/10.1038/s41597-024-03341-w",
-    "source_url": "https://github.com/aiddata/gcdf-geospatial-data",
+    "citation": "Thome, L., Fedorochko, R., and Zhang, S. 2026. Chinese-Financed Ports Overseas and Related Terminals (CPORTS) Dataset, Version 2.0, 2000-2025.",
+    "source_url": "https://www.aiddata.org/data/chinese-financed-ports-overseas-and-related-terminals-dataset-2-0",
     "source_name": "AidData",
     "tags": [
         "aiddata",
