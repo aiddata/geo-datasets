@@ -1,0 +1,35 @@
+# Prefect Secret blocks holding the Terrascope account (free at
+# https://terrascope.be). Local runs read terrascope_username /
+# terrascope_password from .env instead.
+terrascope_username_block = "terrascope-username"
+terrascope_password_block = "terrascope-password"
+
+raw_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/sentinel5p/terrascope_v2"
+output_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/datasets/sentinel5p/terrascope_v2"
+
+# comma-separated; also available: so2_monthly, hcho_monthly, ch4_monthly
+products = "no2_yearly,no2_monthly,co_yearly,co_monthly,so2_yearly,hcho_yearly,ch4_yearly"
+
+overwrite_download = false
+overwrite_processing = false
+
+
+[run]
+# Terrascope rate-limits downloads to 80 requests / 10 s and 200 / 60 s per IP
+max_workers = 4
+log_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/sentinel5p/terrascope_v2/logs"
+
+
+[repo]
+url = "https://github.com/aiddata/geo-datasets.git"
+branch = "master"
+directory = "datasets/sentinel5p"
+
+
+[deploy]
+deployment_name = "sentinel5p"
+image_tag = "935f288"
+version = 1
+flow_file_name = "main"
+flow_name = "sentinel5p"
+work_pool = "geodata"
