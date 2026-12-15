@@ -226,7 +226,11 @@ class Sentinel5P(Dataset):
                         dst.write(data, 1, window=window)
 
             with self.tmp_to_dst_file(out, make_dst_dir=True, validate_cog=True) as tmp:
-                rio_copy(staged, tmp, driver="COG", compress="LZW", predictor=3)
+                # no overviews: GeoQuery reads full resolution only
+                rio_copy(
+                    staged, tmp, driver="COG", compress="LZW", predictor=3,
+                    OVERVIEWS="NONE",
+                )
         logger.info(f"Wrote {out}")
 
     def main(self):
