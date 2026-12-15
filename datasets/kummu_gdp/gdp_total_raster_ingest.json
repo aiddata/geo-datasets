@@ -1,5 +1,5 @@
 {
-    "active": false,
+    "active": true,
     "public": true,
     "is_global": true,
     "path": "/data/datasets/kummu_gdp/v4/gdp_total",

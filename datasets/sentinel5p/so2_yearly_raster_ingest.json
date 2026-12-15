@@ -1,5 +1,5 @@
 {
-    "active": false,
+    "active": true,
     "public": true,
     "is_global": true,
     "path": "/data/datasets/sentinel5p/terrascope_v2/so2_yearly",
