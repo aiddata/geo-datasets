@@ -78,6 +78,7 @@ Columns:
 | `viirs - annual avg`                       | [ ]      | [ ]     | [R] | [ ]      | [ ]  | [ ]      |
 | `viirs - monthly cf cvg`                   | [ ]      | [ ]     | [R] | [ ]      | [ ]  | [ ]      |
 | `viirs - monthly avg`                      | [ ]      | [ ]     | [R] | [ ]      | [ ]  | [ ]      |
+| `viirs_ndvi`                               | [ ]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
 | `wdpa - wdpa_iucn`                         | [ ]      | [ ]     | [c] | [ ]      | [ ]  | [ ]      |
 | `worldpop_pop_count`                       | [c]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
 | `worldpop_pop_count_new`                   | [ ]      | [ ]     | [c] | [ ]      | [ ]  | [ ]      |

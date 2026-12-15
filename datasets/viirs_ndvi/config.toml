@@ -1,0 +1,40 @@
+# NASA Earthdata Login bearer token: put earthdata_token=<token> in a
+# gitignored .env in this directory (a Prefect deployment overlays it as the
+# earthdata_token parameter). Leave the placeholder here.
+earthdata_token = "<ADD-EARTHDATA-TOKEN>"
+
+# CMR product: VJ113A3 = NOAA-20 VIIRS monthly 1 km vegetation indices (2018 onward)
+product = "VJ113A3"
+version = "002"
+
+# Comma-separated years
+years = "2018,2019,2020,2021,2022,2023,2024,2025,2026"
+
+raw_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/viirs_ndvi"
+process_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/viirs_ndvi/tmp"
+output_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/datasets/viirs_ndvi"
+
+# Keep downloaded HDF5 tiles (about 3.7 GB a month)
+keep_raw = true
+overwrite_download = false
+overwrite_processing = false
+
+
+[run]
+max_workers = 8
+log_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/viirs_ndvi/logs"
+
+
+[repo]
+url = "https://github.com/aiddata/geo-datasets.git"
+branch = "master"
+directory = "datasets/viirs_ndvi"
+
+
+[deploy]
+deployment_name = "viirs_ndvi"
+image_tag = "935f288"
+version = 1
+flow_file_name = "main"
+flow_name = "viirs_ndvi"
+work_pool = "geodata"
