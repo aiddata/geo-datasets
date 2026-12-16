@@ -1,0 +1,55 @@
+{
+    "active": true,
+    "public": true,
+    "is_global": true,
+    "path": "/data/datasets/landslide_susceptibility/landslide_susceptibility_2017.tif",
+    "type": "raster",
+    "file_extension": ".tif",
+    "file_mask": "None",
+    "name": "landslide_susceptibility_2017",
+    "short_name": "Landslide Susceptibility (NASA)",
+    "title": "Global Landslide Susceptibility - NASA (2017)",
+    "description": "Landslide susceptibility in five classes from very low to very high, from NASA's global landslide susceptibility map (Stanley and Kirschbaum, 2017), at about 1km (30 arc-seconds), 60S to 72N. The map is a static heuristic model combining slope, geology, fault zones, road networks and forest loss; it does not change over time.",
+    "details": "Each boundary gets the number of grid cells in each class: water, very low, low, moderate, high and very high susceptibility.",
+    "processing_class": "zonal_stats",
+    "processing_options": [
+        {
+            "function": "rasterstats_default_categorical",
+            "short_name": "categorical",
+            "description": "Count of cells in each landslide susceptibility class {{{How many grid cells in the feature fall in each susceptibility class, from water and very low to very high, with one column per class.}}}",
+            "kwargs": {
+                "nodata": 127
+            },
+            "active": true,
+            "public": true,
+            "result_type": "int"
+        }
+    ],
+    "other": {
+        "resolution": 0.00833
+    },
+    "variable_factor": 1,
+    "variable_description": "landslide susceptibility class",
+    "mapped": true,
+    "mappings": {
+        "water": 0,
+        "very_low": 1,
+        "low": 2,
+        "moderate": 3,
+        "high": 4,
+        "very_high": 5
+    },
+    "citation": "Stanley, T., & Kirschbaum, D. B. (2017). A heuristic approach to global landslide susceptibility mapping. Natural Hazards, 87(1), 145-164. https://doi.org/10.1007/s11069-017-2757-y",
+    "source_url": "https://gpm.nasa.gov/applications/global-landslide-model",
+    "source_name": "NASA Global Precipitation Measurement",
+    "license": "CC0-1.0",
+    "license_url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies",
+    "tags": [
+        "nasa",
+        "landslide",
+        "hazard",
+        "static"
+    ],
+    "ingest_src": null,
+    "coverage_dependency": null
+}

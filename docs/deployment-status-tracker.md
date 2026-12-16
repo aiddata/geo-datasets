@@ -50,6 +50,7 @@ Columns:
 | `gpw - v4rev11_count`                      | [c]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
 | `gpw - v4rev11_density`                    | [c]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
 | `landscan_pop`                             | [ ]      | [ ]     | [c] | [ ]      | [ ]  | [ ]      |
+| `landslide_susceptibility`                 | [ ]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
 | `ltdr_ndvi - v6_monthly`                   | [ ]      | [ ]     | [c] | [ ]      | [ ]  | [ ]      |
 | `ltdr_ndvi - v6_yearly`                    | [ ]      | [ ]     | [c] | [ ]      | [ ]  | [ ]      |
 | `map - motorized_healthcare_2020`          | [ ]      | [ ]     | [c] | [ ]      | [ ]  | [ ]      |
