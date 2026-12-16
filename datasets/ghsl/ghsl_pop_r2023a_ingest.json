@@ -1,0 +1,57 @@
+{
+    "active": true,
+    "public": true,
+    "is_global": true,
+    "path": "/data/datasets/ghsl/r2023a/pop",
+    "type": "raster",
+    "file_extension": ".tif",
+    "file_mask": "ghsl_pop_r2023a_YYYY.tif",
+    "name": "ghsl_pop_r2023a",
+    "short_name": "GHSL Population",
+    "title": "Population Count (GHS-POP R2023A)",
+    "description": "Resident population per 1km (30 arc-second) cell from the JRC Global Human Settlement Layer (GHS-POP R2023A), 1975-2030 every 5 years. Census populations are disaggregated to the grid using GHSL built-up layers, and totals are adjusted to UN World Population Prospects 2022. Epochs are every 5 years from 1975 to 2030; 2025 and 2030 are JRC projections, not observations.",
+    "details": "The flow checks each epoch's global sum against JRC's published total (within 0.1%); 2020 sums to 7,840,952,947. Values converted from float64 to float32 Cloud Optimized GeoTIFFs; otherwise unchanged.",
+    "processing_class": "zonal_stats",
+    "processing_options": [
+        {
+            "function": "rasterstats_default_sum",
+            "short_name": "sum",
+            "description": "Total population {{{The population added up over the whole feature.}}}",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        },
+        {
+            "function": "rasterstats_default_count",
+            "short_name": "count",
+            "description": "total count of pixels per unit of analysis",
+            "kwargs": {},
+            "active": true,
+            "public": false,
+            "result_type": "int"
+        }
+    ],
+    "other": {
+        "resolution": 0.00833
+    },
+    "variable_factor": 1,
+    "variable_description": "number of people",
+    "mapped": false,
+    "mappings": {},
+    "citation": "Schiavina, M., Freire, S., Carioli, A., MacManus, K. (2023): GHS-POP R2023A - GHS population grid multitemporal (1975-2030). European Commission, Joint Research Centre (JRC). doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE. Concept and methodology: Pesaresi, M., Schiavina, M., Politis, P., Freire, S., Krasnodebska, K., Uhl, J. H., Carioli, A., et al. (2024). Advances on the Global Human Settlement Layer by Joint Assessment of Earth Observation and Population Survey Data. International Journal of Digital Earth 17(1). doi:10.1080/17538947.2024.2390454",
+    "source_url": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+    "source_name": "European Commission, Joint Research Centre (JRC) - Global Human Settlement Layer",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "tags": [
+        "ghsl",
+        "population",
+        "count",
+        "jrc",
+        "economics",
+        "yearly"
+    ],
+    "ingest_src": null,
+    "coverage_dependency": null
+}

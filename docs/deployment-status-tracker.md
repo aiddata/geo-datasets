@@ -36,6 +36,9 @@ Columns:
 | `gebco2026 - slope`                        | [ ]      | [ ]     | [c] | [ ]      | [ ]  | [ ]      |
 | `gem - binary`                             | [c]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
 | `gem - distance`                           | [c]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
+| `ghsl - built_s`                           | [ ]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
+| `ghsl - pop`                               | [ ]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
+| `ghsl - smod`                              | [ ]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
 | `globalsolaratlas - pvout`                 | [c]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
 | `globalwindatlas - pd`                     | [c]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
 | `globalwindatlas - ws`                     | [c]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
