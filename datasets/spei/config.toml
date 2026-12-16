@@ -1,0 +1,30 @@
+# SPEIbase release as in the download URL. Change when the PET-corrected release appears.
+version = "2_11"
+timescales = "3,12"
+raw_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/spei"
+output_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/datasets/spei"
+# Months before this year go to speiNN_1901_<year-1>/, outside the GeoQuery ingest path
+ingest_start_year = 1981
+keep_raw = true
+overwrite_download = false
+overwrite_processing = false
+
+
+[run]
+max_workers = 8
+log_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/spei/logs"
+
+
+[repo]
+url = "https://github.com/aiddata/geo-datasets.git"
+branch = "master"
+directory = "datasets/spei"
+
+
+[deploy]
+deployment_name = "spei"
+image_tag = "935f288"
+version = 1
+flow_file_name = "main"
+flow_name = "spei"
+work_pool = "geodata"

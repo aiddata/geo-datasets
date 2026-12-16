@@ -1,0 +1,84 @@
+{
+    "type": "dataset_group",
+    "group": {
+        "name": "spei_v211",
+        "title": "Standardised Precipitation-Evapotranspiration Index (SPEI) - SPEIbase v2.11",
+        "description": "Monthly drought index (SPEI) at 0.5 degrees from SPEIbase v2.11 (CSIC, based on CRU TS 4.09), 1981 to 2024, for 3-month and 12-month timescales. SPEI is a standardised anomaly: below -1 is moderate drought, below -1.5 severe and below -2 extreme; positive values are wetter than normal. The 3-month index reflects seasonal (agricultural) drought and the 12-month index longer-term (hydrological) drought. Note: SPEIbase v2.6 to v2.12 contain a known error in the evapotranspiration unit conversion, most visible in arid regions; this dataset will be updated when the corrected release is published.",
+        "order": {
+            "Timescale": ["3-month", "12-month"]
+        }
+    },
+    "defaults": {
+        "active": true,
+        "public": true,
+        "is_global": true,
+        "type": "raster",
+        "file_extension": ".tif",
+        "details": "Converted from the SPEIbase NetCDF files to one GeoTIFF per month, unchanged apart from orientation (north-up) and nodata (NaN for oceans and failed fits).",
+        "processing_class": "zonal_stats",
+        "processing_options": [
+            {
+                "function": "rasterstats_default_max",
+                "short_name": "max",
+                "description": "Maximum SPEI {{{The highest SPEI found anywhere in the feature. Negative is drier than normal, positive wetter.}}}",
+                "kwargs": {},
+                "active": true,
+                "public": true,
+                "result_type": "float"
+            },
+            {
+                "function": "rasterstats_default_mean",
+                "short_name": "mean",
+                "description": "Average SPEI {{{The average SPEI across the feature. Negative is drier than normal, positive wetter.}}}",
+                "kwargs": {},
+                "active": true,
+                "public": true,
+                "result_type": "float"
+            },
+            {
+                "function": "rasterstats_default_min",
+                "short_name": "min",
+                "description": "Minimum SPEI {{{The lowest SPEI found anywhere in the feature; the most severe drought in the area.}}}",
+                "kwargs": {},
+                "active": true,
+                "public": true,
+                "result_type": "float"
+            }
+        ],
+        "other": {
+            "resolution": 0.5
+        },
+        "variable_factor": 1,
+        "variable_description": "SPEI (standardised, unitless)",
+        "mapped": false,
+        "mappings": {},
+        "citation": "Begueria, S., Vicente-Serrano, S. M., & Angulo-Martinez, M. (2010). A multiscalar global drought dataset: the SPEIbase. Bulletin of the American Meteorological Society, 91(10), 1351-1354. Vicente-Serrano, S. M., Begueria, S., & Lopez-Moreno, J. I. (2010). A multiscalar drought index sensitive to global warming: the Standardized Precipitation Evapotranspiration Index. Journal of Climate, 23(7), 1696-1718.",
+        "source_url": "https://spei.csic.es/database.html",
+        "source_name": "SPEIbase, Consejo Superior de Investigaciones Cientificas (CSIC)",
+        "license": "ODbL-1.0",
+        "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "tags": ["drought", "climate", "spei", "precipitation", "monthly"],
+        "ingest_src": null,
+        "coverage_dependency": null
+    },
+    "members": [
+        {
+            "name": "spei_v211_spei03",
+            "path": "/data/datasets/spei/v2_11/spei03",
+            "file_mask": "spei03_YYYYMM.tif",
+            "title": "Monthly 3-month SPEI drought index - SPEIbase v2.11",
+            "short_name": "SPEI-3 v2.11 (Monthly)",
+            "description": "3-month SPEI (seasonal or agricultural drought), monthly, 1981 to 2024.",
+            "dimensions": {"Timescale": "3-month"}
+        },
+        {
+            "name": "spei_v211_spei12",
+            "path": "/data/datasets/spei/v2_11/spei12",
+            "file_mask": "spei12_YYYYMM.tif",
+            "title": "Monthly 12-month SPEI drought index - SPEIbase v2.11",
+            "short_name": "SPEI-12 v2.11 (Monthly)",
+            "description": "12-month SPEI (long-term or hydrological drought), monthly, 1981 to 2024.",
+            "dimensions": {"Timescale": "12-month"}
+        }
+    ]
+}
