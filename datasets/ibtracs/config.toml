@@ -1,0 +1,28 @@
+raw_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/ibtracs"
+output_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/datasets/ibtracs"
+# Seasons before this are unreliable (pre-satellite era)
+start_season = 1980
+# Sanity range for the number of segments (300,359 on 2026-12-16)
+min_segments = 200000
+max_segments = 500000
+keep_raw = true
+
+
+[run]
+max_workers = 1
+log_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/ibtracs/logs"
+
+
+[repo]
+url = "https://github.com/aiddata/geo-datasets.git"
+branch = "master"
+directory = "datasets/ibtracs"
+
+
+[deploy]
+deployment_name = "ibtracs"
+image_tag = "935f288"
+version = 1
+flow_file_name = "main"
+flow_name = "ibtracs"
+work_pool = "geodata"

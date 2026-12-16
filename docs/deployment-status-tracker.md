@@ -49,6 +49,7 @@ Columns:
 | `gpw - v4_density`                         | [c]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
 | `gpw - v4rev11_count`                      | [c]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
 | `gpw - v4rev11_density`                    | [c]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
+| `ibtracs`                                  | [ ]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
 | `landscan_pop`                             | [ ]      | [ ]     | [c] | [ ]      | [ ]  | [ ]      |
 | `landslide_susceptibility`                 | [ ]      | [ ]     | [ ] | [ ]      | [ ]  | [ ]      |
 | `ltdr_ndvi - v6_monthly`                   | [ ]      | [ ]     | [c] | [ ]      | [ ]  | [ ]      |
