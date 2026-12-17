@@ -1,0 +1,156 @@
+{
+    "type": "dataset_group",
+    "group": {
+        "name": "srtm_terrain_500m",
+        "title": "Terrain - SRTM 500m",
+        "description": "Elevation (m) and slope (degrees) from SRTM v4.1 (CGIAR-CSI) at 500 m.",
+        "order": {
+            "Variable": [
+                "Elevation",
+                "Slope"
+            ]
+        }
+    },
+    "defaults": {
+        "active": true,
+        "public": true,
+        "is_global": false,
+        "type": "raster",
+        "file_extension": ".tif",
+        "file_mask": "None",
+        "processing_class": "zonal_stats",
+        "other": {
+            "resolution": 0.004166
+        },
+        "variable_factor": 1,
+        "mapped": false,
+        "mappings": {},
+        "citation": "Jarvis A., H.I. Reuter, A. Nelson, E. Guevara, 2008, Hole-filled seamless SRTM data V4, International Centre for Tropical Agriculture (CIAT), available from http://srtm.csi.cgiar.org.",
+        "source_url": "http://www.cgiar-csi.org/data/srtm-90m-digital-elevation-database-v4-1",
+        "source_name": "CGIAR-CSI",
+        "license": "CC-BY-NC-SA-3.0",
+        "license_url": "https://csidotinfo.wordpress.com/data/srtm-90m-digital-elevation-database-v4-1/",
+        "ingest_src": null,
+        "coverage_dependency": null
+    },
+    "members": [
+        {
+            "name": "srtm_elevation_500m",
+            "path": "/data/datasets/srtm/srtm_elevation_500m",
+            "short_name": "SRTM Elevation 500m",
+            "title": "Physical Elevation (SRTM 500m)",
+            "description": "Global elevation (in meters) from Shuttle Radar Topography Mission (SRTM) dataset (v4.1) at 500m resolution.",
+            "details": "No additional processing of raw data.",
+            "processing_options": [
+                {
+                    "function": "rasterstats_default_mean",
+                    "short_name": "mean",
+                    "description": "Average elevation {{{The average elevation across the feature, in meters.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_max",
+                    "short_name": "max",
+                    "description": "Maximum elevation {{{The highest elevation found anywhere in the feature, in meters.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_min",
+                    "short_name": "min",
+                    "description": "Minimum elevation {{{The lowest elevation found anywhere in the feature, in meters.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_count",
+                    "short_name": "count",
+                    "description": "total count of pixels per unit of analysis",
+                    "kwargs": {},
+                    "active": true,
+                    "public": false,
+                    "result_type": "int"
+                }
+            ],
+            "variable_description": "meters",
+            "tags": [
+                "nasa",
+                "srtm",
+                "dem",
+                "elevation",
+                "cgiar",
+                "csi",
+                "environment"
+            ],
+            "dimensions": {
+                "Variable": "Elevation"
+            }
+        },
+        {
+            "name": "srtm_slope_500m",
+            "path": "/data/datasets/srtm/srtm_slope_500m",
+            "short_name": "SRTM Slope 500m",
+            "title": "Ground Slope (SRTM 500m)",
+            "description": "Global slope (in degrees) derived from Shuttle Radar Topography Mission (SRTM) dataset (v4.1) at 500m resolution.",
+            "details": "Created using SRTM elevation data and generating slope in QGIS (which uses gdaldem tool)",
+            "processing_options": [
+                {
+                    "function": "rasterstats_default_mean",
+                    "short_name": "mean",
+                    "description": "Average slope {{{The average slope across the feature, in degrees.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_max",
+                    "short_name": "max",
+                    "description": "Maximum slope {{{The highest slope found anywhere in the feature, in degrees.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_min",
+                    "short_name": "min",
+                    "description": "Minimum slope {{{The lowest slope found anywhere in the feature, in degrees.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_count",
+                    "short_name": "count",
+                    "description": "total count of pixels per unit of analysis",
+                    "kwargs": {},
+                    "active": true,
+                    "public": false,
+                    "result_type": "int"
+                }
+            ],
+            "variable_description": "degrees",
+            "tags": [
+                "nasa",
+                "srtm",
+                "dem",
+                "slope",
+                "cgiar",
+                "csi",
+                "environment"
+            ],
+            "dimensions": {
+                "Variable": "Slope"
+            }
+        }
+    ]
+}

@@ -1,0 +1,126 @@
+{
+    "type": "dataset_group",
+    "group": {
+        "name": "globalwindatlas",
+        "title": "Wind Resource Potential (Global Wind Atlas)",
+        "description": "Wind speed and wind power density potential at 50 m height, from the Global Wind Atlas 2.0.",
+        "order": {
+            "Variable": [
+                "Wind speed",
+                "Power density"
+            ]
+        }
+    },
+    "defaults": {
+        "active": true,
+        "public": true,
+        "is_global": true,
+        "type": "raster",
+        "file_extension": ".tif",
+        "file_mask": "None",
+        "processing_class": "zonal_stats",
+        "other": {
+            "resolution": 0.0025
+        },
+        "variable_factor": 1,
+        "mapped": false,
+        "mappings": {},
+        "citation": "Wind data obtained from the “Global Wind Atlas 2.0, a free, web-based application developed, owned and operated by the Technical University of Denmark (DTU) in partnership with the World Bank Group, utilizing data provided by Vortex, with funding provided by the Energy Sector Management Assistance Program (ESMAP). https://globalwindatlas.info. Accessed online 2019-03-05.",
+        "source_url": "https://globalwindatlas.info/about/",
+        "source_name": "Global Wind Atlas",
+        "license": "CC-BY-4.0",
+        "license_url": "https://globalwindatlas.info",
+        "tags": [
+            "resources",
+            "environment",
+            "energy",
+            "wind"
+        ],
+        "ingest_src": null,
+        "coverage_dependency": null
+    },
+    "members": [
+        {
+            "name": "globalwindatlas_windspeed",
+            "path": "/data/datasets/globalwindatlas/GWA2.1/wind_speed",
+            "short_name": "Global Wind Atlas: Wind Speed",
+            "title": "Wind Speed Potential",
+            "description": "Wind speed potential at 50m",
+            "details": "",
+            "processing_options": [
+                {
+                    "function": "rasterstats_default_mean",
+                    "short_name": "mean",
+                    "description": "Average wind speed {{{The average wind speed across the feature, in meters per second.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_max",
+                    "short_name": "max",
+                    "description": "Maximum wind speed {{{The highest wind speed found anywhere in the feature, in meters per second.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_min",
+                    "short_name": "min",
+                    "description": "Minimum wind speed {{{The lowest wind speed found anywhere in the feature, in meters per second.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                }
+            ],
+            "variable_description": "wind speed in meters per second",
+            "dimensions": {
+                "Variable": "Wind speed"
+            }
+        },
+        {
+            "name": "globalwindatlas_powerdensity",
+            "path": "/data/datasets/globalwindatlas/GWA2.1/power_density",
+            "short_name": "Global Wind Atlas: Power Density",
+            "title": "Wind Power Density Potential",
+            "description": "Wind power density potential at 50m",
+            "details": "The mean wind power density is a measure of the wind resource. Higher mean wind power densities indicate better wind resource.",
+            "processing_options": [
+                {
+                    "function": "rasterstats_default_mean",
+                    "short_name": "mean",
+                    "description": "Average wind power density {{{The average wind power density across the feature, in watts per square meter.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_max",
+                    "short_name": "max",
+                    "description": "Maximum wind power density {{{The highest wind power density found anywhere in the feature, in watts per square meter.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_min",
+                    "short_name": "min",
+                    "description": "Minimum wind power density {{{The lowest wind power density found anywhere in the feature, in watts per square meter.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                }
+            ],
+            "variable_description": "power density in Watts per meter squared",
+            "dimensions": {
+                "Variable": "Power density"
+            }
+        }
+    ]
+}

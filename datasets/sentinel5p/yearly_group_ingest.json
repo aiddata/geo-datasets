@@ -1,0 +1,313 @@
+{
+    "type": "dataset_group",
+    "group": {
+        "name": "s5p_yearly_terrascope_v2",
+        "title": "Atmospheric Composition, Yearly - Sentinel-5P (Terrascope V2)",
+        "description": "Yearly averages of five atmospheric gases from Sentinel-5P TROPOMI, 2019-2025, composited by VITO's Terrascope (version 2). Units and grid resolution differ by gas.",
+        "order": {
+            "Gas": [
+                "Methane (CH4)",
+                "Carbon monoxide (CO)",
+                "Formaldehyde (HCHO)",
+                "Nitrogen dioxide (NO2)",
+                "Sulfur dioxide (SO2)"
+            ]
+        },
+        "citation": "VITO. (2026). Sentinel-5P Level-3 Yearly Products - V2: CH4 (https://doi.org/10.71570/f75g-fw96), CO (https://doi.org/10.71570/hsp1-rq52), HCHO (https://doi.org/10.71570/c3r4-qk51), NO2 (https://doi.org/10.71570/rd1j-qx89), SO2 (https://doi.org/10.71570/brbk-2r88). Flemish Institute for Technological Research. Contains modified Copernicus Sentinel data processed by VITO."
+    },
+    "defaults": {
+        "active": true,
+        "public": true,
+        "is_global": true,
+        "type": "raster",
+        "file_extension": ".tif",
+        "processing_class": "zonal_stats",
+        "variable_factor": 1,
+        "mapped": false,
+        "mappings": {},
+        "source_name": "VITO (Terrascope), from ESA Copernicus Sentinel-5P",
+        "license": "other",
+        "license_url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "ingest_src": null,
+        "coverage_dependency": null
+    },
+    "members": [
+        {
+            "name": "s5p_ch4_yearly_terrascope_v2",
+            "path": "/data/datasets/sentinel5p/terrascope_v2/ch4_yearly",
+            "file_mask": "s5p_ch4_YYYY.tif",
+            "short_name": "CH4 (Sentinel-5P, yearly)",
+            "title": "Methane (CH4), Yearly - Sentinel-5P",
+            "description": "Yearly average column-averaged dry-air CH4 mixing ratio (XCH4), in parts per billion by volume, from Sentinel-5P TROPOMI on a global 0.05 degree (~5.6km) grid, 2019-2025. CH4 is the second most important greenhouse gas. Coverage has gaps over cloudy, snowy and dark surfaces.",
+            "details": "VITO's Terrascope Level-3 yearly composite (version 2) of the Sentinel-5P OFFL Level-2 product. The source integers are converted to physical units using the published scale and offset. XCH4 is a mixing ratio and can't be zero or negative; any such value would be set to nodata (none occur). As VITO notes, its quality filter lets some implausible values through, e.g. down to about 1490 ppbv; these are kept.",
+            "processing_options": [
+                {
+                    "function": "rasterstats_default_mean",
+                    "short_name": "mean",
+                    "description": "Average CH4 {{{The average yearly CH4 value across the feature, in ppbv.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_max",
+                    "short_name": "max",
+                    "description": "Highest CH4 {{{The highest yearly CH4 value of any grid cell in the feature, in ppbv. Picks out hotspots.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": false,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_count",
+                    "short_name": "count",
+                    "description": "total count of pixels with data per unit of analysis",
+                    "kwargs": {},
+                    "active": true,
+                    "public": false,
+                    "result_type": "int"
+                }
+            ],
+            "other": {
+                "resolution": 0.05
+            },
+            "variable_description": "CH4 (ppbv)",
+            "citation": "VITO. (2026). Sentinel-5P Level-3 CH4 Yearly Product - V2. Flemish Institute for Technological Research. https://doi.org/10.71570/f75g-fw96. Contains modified Copernicus Sentinel data processed by VITO.",
+            "source_url": "https://doi.org/10.71570/f75g-fw96",
+            "tags": [
+                "sentinel-5p",
+                "tropomi",
+                "pollution",
+                "ch4",
+                "methane",
+                "greenhouse gas",
+                "climate"
+            ],
+            "dimensions": {
+                "Gas": "Methane (CH4)"
+            }
+        },
+        {
+            "name": "s5p_co_yearly_terrascope_v2",
+            "path": "/data/datasets/sentinel5p/terrascope_v2/co_yearly",
+            "file_mask": "s5p_co_YYYY.tif",
+            "short_name": "CO (Sentinel-5P, yearly)",
+            "title": "Carbon monoxide (CO), Yearly - Sentinel-5P",
+            "description": "Yearly average column-averaged CO mixing ratio, in parts per billion by volume, from Sentinel-5P TROPOMI on a global 0.05 degree (~5.6km) grid, 2019-2025. CO is a tracer of incomplete combustion, especially fires and biomass burning.",
+            "details": "VITO's Terrascope Level-3 yearly composite (version 2) of the Sentinel-5P OFFL Level-2 product. The source integers are converted to physical units using the published scale and offset. CO is a mixing ratio and can't be zero or negative: the source uses 0 for some cells without valid observations (up to about 35,000 cells a year, mostly north of 30°N), so zero and negative values are set to nodata.",
+            "processing_options": [
+                {
+                    "function": "rasterstats_default_mean",
+                    "short_name": "mean",
+                    "description": "Average CO {{{The average yearly CO value across the feature, in ppbv.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_max",
+                    "short_name": "max",
+                    "description": "Highest CO {{{The highest yearly CO value of any grid cell in the feature, in ppbv. Picks out hotspots.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_count",
+                    "short_name": "count",
+                    "description": "total count of pixels with data per unit of analysis",
+                    "kwargs": {},
+                    "active": true,
+                    "public": false,
+                    "result_type": "int"
+                }
+            ],
+            "other": {
+                "resolution": 0.05
+            },
+            "variable_description": "CO (ppbv)",
+            "citation": "VITO. (2026). Sentinel-5P Level-3 CO Yearly Product - V2. Flemish Institute for Technological Research. https://doi.org/10.71570/hsp1-rq52. Contains modified Copernicus Sentinel data processed by VITO.",
+            "source_url": "https://doi.org/10.71570/hsp1-rq52",
+            "tags": [
+                "sentinel-5p",
+                "tropomi",
+                "pollution",
+                "co",
+                "carbon monoxide",
+                "air quality",
+                "fire"
+            ],
+            "dimensions": {
+                "Gas": "Carbon monoxide (CO)"
+            }
+        },
+        {
+            "name": "s5p_hcho_yearly_terrascope_v2",
+            "path": "/data/datasets/sentinel5p/terrascope_v2/hcho_yearly",
+            "file_mask": "s5p_hcho_YYYY.tif",
+            "short_name": "HCHO (Sentinel-5P, yearly)",
+            "title": "Formaldehyde (HCHO), Yearly - Sentinel-5P",
+            "description": "Yearly average tropospheric HCHO vertical column, in µmol/m², from Sentinel-5P TROPOMI on a global 0.05 degree (~5.6km) grid, 2019-2025. HCHO is an indicator of volatile organic compounds from vegetation, fires and industry.",
+            "details": "VITO's Terrascope Level-3 yearly composite (version 2) of the Sentinel-5P OFFL Level-2 product. The source integers are converted to physical units using the published scale and offset. Negative values are genuine (retrieval noise over areas with little HCHO) and are kept, as VITO recommends: averaging them with the rest gives unbiased means. About 1% of cells, mostly 30-60°S and near the poles, are exactly 0 in the source.",
+            "processing_options": [
+                {
+                    "function": "rasterstats_default_mean",
+                    "short_name": "mean",
+                    "description": "Average HCHO {{{The average yearly HCHO value across the feature, in µmol/m².}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_max",
+                    "short_name": "max",
+                    "description": "Highest HCHO {{{The highest yearly HCHO value of any grid cell in the feature, in µmol/m². Picks out hotspots.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_count",
+                    "short_name": "count",
+                    "description": "total count of pixels with data per unit of analysis",
+                    "kwargs": {},
+                    "active": true,
+                    "public": false,
+                    "result_type": "int"
+                }
+            ],
+            "other": {
+                "resolution": 0.05
+            },
+            "variable_description": "HCHO (µmol/m²)",
+            "citation": "VITO. (2026). Sentinel-5P Level-3 HCHO Yearly Product - V2. Flemish Institute for Technological Research. https://doi.org/10.71570/c3r4-qk51. Contains modified Copernicus Sentinel data processed by VITO.",
+            "source_url": "https://doi.org/10.71570/c3r4-qk51",
+            "tags": [
+                "sentinel-5p",
+                "tropomi",
+                "pollution",
+                "hcho",
+                "formaldehyde",
+                "air quality"
+            ],
+            "dimensions": {
+                "Gas": "Formaldehyde (HCHO)"
+            }
+        },
+        {
+            "name": "s5p_no2_yearly_terrascope_v2",
+            "path": "/data/datasets/sentinel5p/terrascope_v2/no2_yearly",
+            "file_mask": "s5p_no2_YYYY.tif",
+            "short_name": "NO2 (Sentinel-5P, yearly)",
+            "title": "Tropospheric nitrogen dioxide (NO2), Yearly - Sentinel-5P",
+            "description": "Yearly average tropospheric NO2 vertical column, in µmol/m², from Sentinel-5P TROPOMI on a global 0.02 degree (~2.2km) grid, 2019-2025. NO2 is a proxy for fuel combustion from traffic, power plants and industry.",
+            "details": "VITO's Terrascope Level-3 yearly composite (version 2) of the Sentinel-5P OFFL Level-2 product. The source integers are converted to physical units using the published scale and offset. Negative values are kept as genuine values (retrieval noise around zero), but the source has none: VITO sets them to 0, against its own guidance, so averages over clean areas are biased slightly high. Most zeros are south of 30°S, including Antarctica, where some may be cells without valid observations. The source stores 16-bit integers, so values are capped at 327.66 µmol/m²: the most polluted cells can be higher than shown, which also caps the max.",
+            "processing_options": [
+                {
+                    "function": "rasterstats_default_mean",
+                    "short_name": "mean",
+                    "description": "Average NO2 {{{The average yearly NO2 value across the feature, in µmol/m².}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_max",
+                    "short_name": "max",
+                    "description": "Highest NO2 {{{The highest yearly NO2 value of any grid cell in the feature, in µmol/m². Picks out hotspots.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_count",
+                    "short_name": "count",
+                    "description": "total count of pixels with data per unit of analysis",
+                    "kwargs": {},
+                    "active": true,
+                    "public": false,
+                    "result_type": "int"
+                }
+            ],
+            "other": {
+                "resolution": 0.02
+            },
+            "variable_description": "NO2 (µmol/m²)",
+            "citation": "VITO. (2026). Sentinel-5P Level-3 NO2 Yearly Product - V2. Flemish Institute for Technological Research. https://doi.org/10.71570/rd1j-qx89. Contains modified Copernicus Sentinel data processed by VITO.",
+            "source_url": "https://doi.org/10.71570/rd1j-qx89",
+            "tags": [
+                "sentinel-5p",
+                "tropomi",
+                "pollution",
+                "no2",
+                "nitrogen dioxide",
+                "air quality"
+            ],
+            "dimensions": {
+                "Gas": "Nitrogen dioxide (NO2)"
+            }
+        },
+        {
+            "name": "s5p_so2_yearly_terrascope_v2",
+            "path": "/data/datasets/sentinel5p/terrascope_v2/so2_yearly",
+            "file_mask": "s5p_so2_YYYY.tif",
+            "short_name": "SO2 (Sentinel-5P, yearly)",
+            "title": "Sulfur dioxide (SO2), Yearly - Sentinel-5P",
+            "description": "Yearly average SO2 vertical column (COBRA retrieval), in µmol/m², from Sentinel-5P TROPOMI on a global 0.125 degree (~14km) grid, 2019-2025. SO2 is a marker of coal power plants, smelters and volcanoes.",
+            "details": "VITO's Terrascope Level-3 yearly composite (version 2) of the Sentinel-5P OFFL Level-2 product. The source integers are converted to physical units using the published scale and offset. Negative values are kept as genuine values (retrieval noise around zero), but the source has none: VITO sets them to 0, against its own guidance, and about 30% of cells are 0. Averages away from SO2 sources are therefore biased high; the data is most reliable for locating and comparing sources.",
+            "processing_options": [
+                {
+                    "function": "rasterstats_default_mean",
+                    "short_name": "mean",
+                    "description": "Average SO2 {{{The average yearly SO2 value across the feature, in µmol/m².}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_max",
+                    "short_name": "max",
+                    "description": "Highest SO2 {{{The highest yearly SO2 value of any grid cell in the feature, in µmol/m². Picks out hotspots.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_count",
+                    "short_name": "count",
+                    "description": "total count of pixels with data per unit of analysis",
+                    "kwargs": {},
+                    "active": true,
+                    "public": false,
+                    "result_type": "int"
+                }
+            ],
+            "other": {
+                "resolution": 0.125
+            },
+            "variable_description": "SO2 (µmol/m²)",
+            "citation": "VITO. (2026). Sentinel-5P Level-3 SO2 Yearly Product - V2. Flemish Institute for Technological Research. https://doi.org/10.71570/brbk-2r88. Contains modified Copernicus Sentinel data processed by VITO.",
+            "source_url": "https://doi.org/10.71570/brbk-2r88",
+            "tags": [
+                "sentinel-5p",
+                "tropomi",
+                "pollution",
+                "so2",
+                "sulfur dioxide",
+                "air quality"
+            ],
+            "dimensions": {
+                "Gas": "Sulfur dioxide (SO2)"
+            }
+        }
+    ]
+}
