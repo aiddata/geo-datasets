@@ -2,7 +2,6 @@ import os
 import warnings
 from ftplib import FTP_TLS
 from pathlib import Path
-from typing import List
 
 import numpy as np
 import rasterio
@@ -14,7 +13,10 @@ class GPMConfiguration(BaseDatasetConfiguration):
     output_dir: str
     email: str
     version: str
-    years: List[int]
+    # Comma-separated years (e.g. "2000,2001"). String, not list, so the
+    # Prefect run form renders a text input rather than the array widget,
+    # whose "add item" button submits the form.
+    years: str
     year_agg_method: str
     overwrite_downloads: bool
     verify_existing_downloads: bool
@@ -135,7 +137,7 @@ class GPM(Dataset):
 
         self.version = config.version
         self.year_agg_method = config.year_agg_method
-        self.years = config.years
+        self.years = [int(v.strip()) for v in config.years.split(",") if v.strip()]
         self.email = config.email
 
         self.raw_dir = Path(config.raw_dir) / self.version
@@ -168,7 +170,7 @@ class GPM(Dataset):
         data folder format:
             arthurhouftps.pps.eosdis.nasa.gov/gpmdata/2014/05/03/01/gis/
         file name:
-            3B-MO.MS.MRG.3IMERG.20140501-S000000-E235959.05.V05B.tif
+            3B-MO.MS.MRG.3IMERG.20140501-S000000-E235959.05.V07B.tif
         """
         logger = self.get_logger()
 

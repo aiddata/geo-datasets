@@ -1,0 +1,27 @@
+raw_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/goldata_v12"
+output_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/datasets/goldata_v12"
+
+pixel_size = 0.01
+
+overwrite_categorical_raster = false
+overwrite_distance_raster = false
+
+
+[run]
+max_workers = 1
+log_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/goldata_v12/logs"
+
+
+[repo]
+url = "https://github.com/aiddata/geo-datasets.git"
+branch = "master"
+directory = "datasets/gold"
+
+
+[deploy]
+deployment_name = "gold"
+image_tag = "148bd36"
+version = 11
+flow_file_name = "main"
+flow_name = "gold"
+work_pool = "geodata"

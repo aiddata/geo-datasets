@@ -1,0 +1,12 @@
+iso3,level,unit_count,flag,source,note
+DZA,ADM2,48,"Wrong level: a copy of the 48 provinces at ADM1 (from a 2012 Wikimedia map). Algeria's real second level, its 547 districts (daïras), between provinces and communes, is missing.",https://en.wikipedia.org/wiki/Districts_of_Algeria,
+GBR,ADM3,216,"Wrong level: a copy of the 216 counties and unitary authorities at ADM2, with identical names. The real lower tier, the districts inside two-tier counties (e.g. Maidstone in Kent), is missing.",https://en.wikipedia.org/wiki/Non-metropolitan_district,
+IRL,ADM3,106,,,"No flag: a copy of ADM2, but Ireland has no administrative level between municipal districts and the local electoral areas at ADM4, so none is missing."
+JAM,ADM3,829,,,"No flag: nearly a copy of the ADM2 communities (775 of 829 names match), but Jamaica has no administrative level here, so none is missing."
+LUX,ADM3,102,,,"No flag: a copy of the ADM2 communes, but Luxembourg has no administrative level below its communes, so none is missing."
+MDV,ADM2,21,"Not an administrative level: the 21 natural (geographic) atolls, a parallel grouping to the administrative atolls and cities at ADM1. The Maldives' real next level, its 189 administrative islands, is missing.",https://en.wikipedia.org/wiki/Administrative_divisions_of_the_Maldives,
+SYC,ADM2,8,"Not an administrative level: 8 regions, each grouping several of the districts at ADM1. Seychelles is divided only into districts, so these units are larger than ADM1, not a subdivision of it.",https://en.wikipedia.org/wiki/Districts_of_Seychelles,
+SYC,ADM3,27,"Wrong level: the same 27 districts as ADM1, not a subdivision. Seychelles has no administrative level below its districts.",https://en.wikipedia.org/wiki/Districts_of_Seychelles,
+UGA,ADM2,151,"Wrong level: 151 units that mix district names (e.g. Agago, Lamwo) with county names (e.g. Buruli), with an average area close to the districts at ADM3. Uganda's real second level is its districts, at ADM3 here.",https://en.wikipedia.org/wiki/Districts_of_Uganda,
+UGA,ADM3,137,"Misplaced level: these are Uganda's districts (135 plus Kampala), its real second level below the regions. The districts are divided into counties, which then divide into the sub-counties at ADM4.",https://en.wikipedia.org/wiki/Districts_of_Uganda,
+XKX,ADM2,38,,,"No flag: the automatic check compares against ADM1 metadata of 48 units, but the ADM1 file has the 7 districts, which contain these 38 municipalities."

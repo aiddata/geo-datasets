@@ -1,0 +1,38 @@
+# GHSL R2023A product for this run: smod | pop | built_s | pop_by_smod
+# pop_by_smod needs the smod and pop outputs for the same epochs and downloads nothing.
+product = "smod"
+
+# Comma-separated epochs (1975-2030 every 5 years); empty means all twelve
+years = ""
+
+raw_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/ghsl"
+output_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/datasets/ghsl"
+
+# Compare pop and built_s global sums with JRC's published totals (fails the epoch if off by more
+# than total_tolerance, a fraction)
+check_totals = true
+total_tolerance = 0.001
+
+keep_raw = true
+overwrite_download = false
+overwrite_processing = false
+
+
+[run]
+max_workers = 6
+log_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/ghsl/logs"
+
+
+[repo]
+url = "https://github.com/aiddata/geo-datasets.git"
+branch = "master"
+directory = "datasets/ghsl"
+
+
+[deploy]
+deployment_name = "ghsl"
+image_tag = "935f288"
+version = 1
+flow_file_name = "main"
+flow_name = "ghsl"
+work_pool = "geodata"

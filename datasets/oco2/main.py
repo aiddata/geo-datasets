@@ -1,9 +1,6 @@
 import glob
 import os
-from configparser import ConfigParser
-from datetime import datetime
 from pathlib import Path
-from typing import List, Literal, Union
 
 import h5py
 import numpy as np
@@ -17,47 +14,26 @@ from scipy.interpolate import griddata
 from utility import file_exists, find_files, get_current_timestamp
 
 
-class SessionWithHeaderRedirection(requests.Session):
-    """
-    overriding requests.Session.rebuild_auth to mantain headers when redirected
-    from: https://wiki.earthdata.nasa.gov/display/EL/How+To+Access+Data+With+Python
-    """
-
-    AUTH_HOST = "urs.earthdata.nasa.gov"
-
-    def __init__(self, username, password):
-        super().__init__()
-        self.auth = (username, password)
-
-    def rebuild_auth(self, prepared_request, response):
-        """
-        Overrides from the library to keep headers when redirected to or from
-        the NASA auth host.
-        """
-
-        headers = prepared_request.headers
-        url = prepared_request.url
-        if "Authorization" in headers:
-            original_parsed = requests.utils.urlparse(response.request.url)
-            redirect_parsed = requests.utils.urlparse(url)
-            if (
-                (original_parsed.hostname != redirect_parsed.hostname)
-                and redirect_parsed.hostname != self.AUTH_HOST
-                and original_parsed.hostname != self.AUTH_HOST
-            ):
-                del headers["Authorization"]
-        return
-
-
 class OCO2Configuration(BaseDatasetConfiguration):
-    data_url: str
-    username: str
-    password: str
+    # GES DISC base path up to (but not including) the version suffix
+    data_base_url: str
+    # OCO2_L2_Lite_FP version to use for years before recent_start_year, and for
+    # recent_start_year and later. 11.3r only reprocessed the most recent years,
+    # so older years come from 11.2r.
+    base_version: str
+    recent_version: str
+    recent_start_year: int
+    # NASA Earthdata Login bearer token (works across Earthdata services).
+    # Provided via the gitignored .env / deployment parameter, not committed.
+    earthdata_token: str
     raw_dir: str
     output_dir: str
     overwrite_download: bool
     overwrite_processing: bool
-    year_list: List[int]
+    # Comma-separated years (e.g. "2000,2001"). String, not list, so the
+    # Prefect run form renders a text input rather than the array widget,
+    # whose "add item" button submits the form.
+    year_list: str
     interp_method: str
     run_a: bool
     run_b: bool
@@ -78,12 +54,14 @@ class OCO2(Dataset):
         self.timestamp = get_current_timestamp("%Y_%m_%d_%H_%M")
 
         self.interp_method = config.interp_method
-        self.data_url = config.data_url
-        self.username = config.username
-        self.password = config.password
+        self.data_base_url = config.data_base_url
+        self.base_version = config.base_version
+        self.recent_version = config.recent_version
+        self.recent_start_year = config.recent_start_year
+        self.auth_headers = {"Authorization": f"Bearer {config.earthdata_token}"}
         self.raw_dir = Path(config.raw_dir)
         self.output_dir = Path(config.output_dir)
-        self.year_list = config.year_list
+        self.year_list = [int(v.strip()) for v in config.year_list.split(",") if v.strip()]
         self.overwrite_download = config.overwrite_download
         self.overwrite_processing = config.overwrite_processing
 
@@ -113,18 +91,40 @@ class OCO2(Dataset):
 
         os.makedirs(os.path.join(self.raw_dir, "results"), exist_ok=True)
 
+    def version_url(self, year):
+        """GES DISC directory URL for a year, choosing the dataset version."""
+        version = (
+            self.recent_version
+            if year >= self.recent_start_year
+            else self.base_version
+        )
+        return f"{self.data_base_url}.{version}/{year}"
+
     def test_connection(self) -> None:
-        """Verify that we can connect to the given data URL"""
-        test_request = requests.get(self.data_url)
+        """Verify that the token authenticates against GES DISC."""
+        test_request = requests.get(
+            f"{self.data_base_url}.{self.base_version}/", headers=self.auth_headers
+        )
         test_request.raise_for_status()
 
-    def manage_download(self, url, local_filename):
-        """download individual file using session created
+    def prepare_download_list(self, year):
+        print(f"\tFinding files for year {year}")
+        year_url = self.version_url(year)
+        year_files = find_files(year_url, ".nc4", headers=self.auth_headers)
 
-        this needs to be a standalone function rather than a method
-        of SessionWithHeaderRedirection because we need to be able
-        to pass it to our mpi4py map function
-        """
+        df = pd.DataFrame({"raw_url": year_files})
+
+        # use basename from url to create local filename
+        df["output"] = df["raw_url"].apply(
+            lambda x: os.path.join(self.raw_dir, os.path.basename(x))
+        )
+
+        # generate list of tasks to iterate over
+        flist = list(zip(df["raw_url"], df["output"]))
+        return flist
+
+    def manage_download(self, url, local_filename):
+        """Download an individual file, authenticating with the Earthdata token."""
 
         logger = self.get_logger()
 
@@ -138,9 +138,7 @@ class OCO2(Dataset):
         ):
             logger.info(f"File already exists: {local_filename}. Skipping...")
         else:
-            session = SessionWithHeaderRedirection(self.username, self.password)
-
-            with session.get(url, stream=True) as r:
+            with requests.get(url, headers=self.auth_headers, stream=True) as r:
                 r.raise_for_status()
                 with open(local_filename, "wb") as f:
                     for chunk in r.iter_content(chunk_size=1024 * 1024):
@@ -159,6 +157,7 @@ class OCO2(Dataset):
             # else:
             #     return
             #     # return (0, "Success", url)
+        return local_filename
 
     @staticmethod
     def drop_existing_files(file_tuples, overwrite=False):
@@ -170,33 +169,6 @@ class OCO2(Dataset):
         output path.
         """
         return [f for f in file_tuples if overwrite or not file_exists(f[1])]
-
-    def download_data(self):
-        print("Preparing data download")
-
-        year_file_list = []
-        for year in self.year_list:
-            year_url = os.path.join(self.data_url, str(year))
-            print(f"data_url is {self.data_url}")
-            print(f"year is {year}")
-            print(f"year_url is {year_url}")
-            year_files = find_files(year_url, ".nc4")
-            year_file_list.extend(year_files)
-
-        df = pd.DataFrame({"raw_url": year_file_list})
-
-        # use basename from url to create local filename
-        df["output"] = df["raw_url"].apply(
-            lambda x: os.path.join(self.raw_dir, os.path.basename(x))
-        )
-
-        os.makedirs(self.raw_dir, exist_ok=True)
-
-        # generate list of tasks to iterate over
-        flist = list(zip(df["raw_url"], df["output"]))
-
-        print("Running data download")
-        return self.run_tasks(self.manage_download, flist)
 
     def convert_daily(self, input_path, output_path):
         """
@@ -405,11 +377,22 @@ class OCO2(Dataset):
         output_df.to_csv(output_path, index=False)
 
     def main(self):
-        # download data
-        self.download_data()
+        os.makedirs(self.raw_dir, exist_ok=True)
+
+        print("Preparing data download list")
+        download_list = self.run_tasks(self.prepare_download_list, [[y] for y in self.year_list])
+        # prepare_download_list returns one file list per year; flatten across
+        # all years rather than just the first one
+        flat_download_list = [f for year_files in download_list.results() for f in year_files]
+
+        print("Running data download")
+        download_results = self.run_tasks(self.manage_download, flat_download_list)
 
         # prepare daily data
-        input_list = glob.glob(os.path.join(self.raw_dir, "oco2_LtCO2_*.nc4"))
+        input_list = []
+        for y in self.year_list:
+            input_list.extend(glob.glob(os.path.join(self.raw_dir, f"oco2_LtCO2_{y}*.nc4")))
+            
         output_list = [
             os.path.join(
                 self.day_dir, "xco2_20{}.csv".format(os.path.basename(i).split("_")[2])
@@ -541,5 +524,9 @@ else:
 
 
 if __name__ == "__main__":
+    import dotenv
+    dotenv.load_dotenv()
     config = get_config(OCO2Configuration)
+    # secret comes from the gitignored .env for local runs
+    config.earthdata_token = os.environ.get("earthdata_token")
     OCO2(config).run(config.run)

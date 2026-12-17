@@ -1,0 +1,25 @@
+source_url = "https://gpm.nasa.gov/sites/default/files/downloads/global-landslide-susceptibility-map-2-27-23.tif"
+raw_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/landslide_susceptibility"
+output_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/datasets/landslide_susceptibility"
+overwrite_download = false
+overwrite_processing = false
+
+
+[run]
+max_workers = 1
+log_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/landslide_susceptibility/logs"
+
+
+[repo]
+url = "https://github.com/aiddata/geo-datasets.git"
+branch = "master"
+directory = "datasets/landslide_susceptibility"
+
+
+[deploy]
+deployment_name = "landslide_susceptibility"
+image_tag = "935f288"
+version = 1
+flow_file_name = "main"
+flow_name = "landslide_susceptibility"
+work_pool = "geodata"

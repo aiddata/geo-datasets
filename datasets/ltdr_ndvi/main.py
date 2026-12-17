@@ -40,14 +40,32 @@ import numpy as np
 import pandas as pd
 import rasterio
 import requests
+from affine import Affine
 from data_manager import BaseDatasetConfiguration, Dataset, get_config
+from pyhdf.SD import SD, SDC
 from rasterio.crs import CRS
+
+# LTDR AVH13C1 is a fixed global 0.05-degree grid (7200x3600), so the
+# geotransform doesn't need to be read from each file
+LTDR_TRANSFORM = Affine(0.05, 0, -180, 0, -0.05, 90)
+
+# LTDR has distributed AVH13C1 in two different container formats over the
+# years (same filename convention, different internal format) - detect which
+# one a given file actually is rather than assuming from its extension.
+# HDF5/NetCDF4 signature; classic HDF4 files (the "else" case below) start
+# with \x0e\x03\x13\x01 instead.
+HDF5_MAGIC = b"\x89HDF\r\n\x1a\n"
 
 
 class LTDR_NDVI_Configuration(BaseDatasetConfiguration):
-    token: str
+    # NASA Earthdata Login bearer token (LAADS DAAC). Provided via the
+    # gitignored .env / deployment parameter, not committed.
+    earthdata_token: str
     data_num: int
-    years: List[int]
+    # Comma-separated (e.g. "a,b"). String, not list, so the Prefect run
+    # form renders a text input rather than the array widget, whose "add
+    # item" button submits the form.
+    years: str
     raw_dir: str
     output_dir: str
     overwrite_download: bool
@@ -64,9 +82,9 @@ class LTDR_NDVI(Dataset):
     ):
         self.build_list = ["daily", "monthly", "yearly"]
 
-        self.auth_headers = {"Authorization": f"Bearer {config.token}"}
+        self.auth_headers = {"Authorization": f"Bearer {config.earthdata_token}"}
 
-        self.years = config.years
+        self.years = [int(v.strip()) for v in config.years.split(",") if v.strip()]
 
         # TODO: warn if raw_dir already points to a directory named [data_num], it's probably one too deep
         self.raw_dir = Path(config.raw_dir) / str(config.data_num)
@@ -86,7 +104,12 @@ class LTDR_NDVI(Dataset):
             "N16_AVH13C1",
             "N18_AVH13C1",
             "N19_AVH13C1",
+            "M1_AVH13C1",
         ]
+
+    # validates file size
+    def validate(self, filepath: Union[str, os.PathLike], size: int) -> bool:
+        return os.path.getsize(filepath) == size
 
     def build_sensor_download_list(self, sensor: str):
         logger = self.get_logger()
@@ -96,12 +119,6 @@ class LTDR_NDVI(Dataset):
             logger.debug(f"Fetching {dir_url}")
             description: dict = json.loads(requests.get(dir_url).content)
             return description["content"]
-
-        # validates md5 hash of a file
-        def validate(filepath: Union[str, os.PathLike], md5: str) -> bool:
-            with open(filepath, "rb") as chk:
-                data = chk.read()
-                return md5 == hashlib.md5(data).hexdigest()
 
         # this is what we'll return
         # list of tuples, each including:
@@ -120,6 +137,7 @@ class LTDR_NDVI(Dataset):
                     day_dir: str = "/".join([year_dir, day_details["name"]])
                     # for each file the sensor created for this day
                     for file_detail in dir_contents(day_dir):
+                        fsize = file_detail["size"]
                         day_download_url: str = file_detail["downloadsLink"]
                         dst = (
                             self.raw_dir
@@ -131,35 +149,42 @@ class LTDR_NDVI(Dataset):
                         # if file is already downloaded, and we aren't in overwrite mode
                         if dst.exists() and not self.overwrite_download:
                             if self.validate_download:
-                                if validate(dst, file_detail["md5sum"]):
+                                if self.validate(dst, fsize):
                                     logger.info(f"File validated: {dst.as_posix()}")
                                     download_list.append(
-                                        (False, (day_download_url, dst))
+                                        (False, (day_download_url, dst, fsize))
                                     )
                                 else:
                                     logger.info(
                                         f"File validation failed, queuing for download: {dst.as_posix()}"
                                     )
                                     download_list.append(
-                                        (True, (day_download_url, dst))
+                                        (True, (day_download_url, dst, fsize))
                                     )
                             else:
                                 logger.info(f"File exists, skipping: {dst.as_posix()}")
-                                download_list.append((False, (day_download_url, dst)))
+                                download_list.append((False, (day_download_url, dst, fsize)))
                         else:
                             logger.info(f"Queuing for download: {day_download_url}")
-                            download_list.append((True, (day_download_url, dst)))
+                            download_list.append((True, (day_download_url, dst, fsize)))
         return download_list
 
-    def download(self, src_url: str, final_dst_path: Union[str, os.PathLike]) -> None:
+    def download(self, src_url: str, final_dst_path: Union[str, os.PathLike], fsize: int) -> None:
         logger = self.get_logger()
         logger.info(f"Downloading {str(final_dst_path)}...")
-        with requests.get(src_url, headers=self.auth_headers, stream=True) as src:
-            src.raise_for_status()
-            with self.tmp_to_dst_file(final_dst_path, make_dst_dir=True) as dst_path:
-                with open(dst_path, "wb") as dst:
-                    for chunk in src.iter_content(chunk_size=8192):
-                        dst.write(chunk)
+
+        attempts = 0
+        while not final_dst_path.exists() or (final_dst_path.exists() and not self.validate(final_dst_path, fsize)):
+            attempts += 1
+            if attempts > 5:
+                logger.error(f"Failed to download {str(src_url)} after 5 attempts")
+                break
+            with requests.get(src_url, headers=self.auth_headers, stream=True) as src:
+                src.raise_for_status()
+                with self.tmp_to_dst_file(final_dst_path, make_dst_dir=True) as dst_path:
+                    with open(dst_path, "wb") as dst:
+                        for chunk in src.iter_content(chunk_size=8192):
+                            dst.write(chunk)
 
     def build_process_list(self, downloaded_files):
         # filter options to accept/deny based on sensor, year
@@ -171,7 +196,7 @@ class LTDR_NDVI(Dataset):
             "sensor_accept": [],
             "use_sensor_deny": False,
             "sensor_deny": [],
-            "use_year_accept": True,
+            "use_year_accept": False,
             "year_accept": ["2019", "2020"],
             "use_year_deny": False,
             "year_deny": ["2019"],
@@ -186,7 +211,7 @@ class LTDR_NDVI(Dataset):
             sensor = items[2]
             month = "{0:02d}".format(datetime.strptime(f"{year}+{day}", "%Y+%j").month)
             output_path = (
-                self.output_dir / "daily" / f"avhrr_ndvi_v5_{sensor}_{year}_{day}.tif"
+                self.output_dir / "daily" / f"avhrr_ndvi_{sensor}_{year}_{day}.tif"
             )
             df_dict_list.append(
                 {
@@ -223,6 +248,25 @@ class LTDR_NDVI(Dataset):
         return df
 
     @staticmethod
+    def read_ndvi_qa(path: Path) -> Tuple[np.ndarray, np.ndarray]:
+        """Read the NDVI and QA arrays out of an AVH13C1 file, whichever of
+        the two container formats it actually is (see HDF5_MAGIC above)."""
+        with open(path, "rb") as f:
+            magic = f.read(len(HDF5_MAGIC))
+
+        if magic == HDF5_MAGIC:
+            with rasterio.open(f'NETCDF:"{path.as_posix()}":NDVI') as ndvi_src:
+                ndvi_array = ndvi_src.read(1)
+            with rasterio.open(f'NETCDF:"{path.as_posix()}":QA') as qa_src:
+                qa_array = qa_src.read(1)
+        else:
+            hdf = SD(path.as_posix(), SDC.READ)
+            ndvi_array = hdf.select("NDVI").get()
+            qa_array = hdf.select("QA").get()
+
+        return ndvi_array, qa_array
+
+    @staticmethod
     def create_mask(qa_array, mask_vals):
         qa_mask_vals = [abs(x - 15) for x in mask_vals]
         mask_bin_array = [0] * 16
@@ -230,9 +274,10 @@ class LTDR_NDVI(Dataset):
             mask_bin_array[x] = 1
         mask_bin = int("".join(map(str, mask_bin_array)), 2)
 
-        flag = lambda i: (i & 65535 & mask_bin) != 0
-
-        qa_mask = pd.DataFrame(qa_array).applymap(flag).to_numpy()
+        # upcast: qa_array is int16, and numpy (unlike Python's arbitrary-
+        # precision ints) raises OverflowError ANDing it directly against
+        # 65535, which doesn't fit in int16
+        qa_mask = (qa_array.astype(np.int32) & 65535 & mask_bin) != 0
         return qa_mask
 
     def process_daily_data(self, src, output_path):
@@ -294,42 +339,33 @@ class LTDR_NDVI(Dataset):
             # qa_mask_vals = [15, 9, 8, 6, 4, 3, 2, 1]
             qa_mask_vals = [15, 9, 8, 1]
 
-            ndvi_gdal_path = f'HDF4_EOS:EOS_GRID:"{src.as_posix()}":Grid:NDVI'
-            qa_gdal_path = f'HDF4_EOS:EOS_GRID:"{src.as_posix()}":Grid:QA'
+            ndvi_array, qa_array = self.read_ndvi_qa(src)
 
-            # open data subdataset
-            with rasterio.open(ndvi_gdal_path) as ndvi_src:
-                ndvi_array = ndvi_src.read(1)
+            # create mask array using our chosen mask values
+            qa_mask = self.create_mask(qa_array, qa_mask_vals)
 
-                # open quality assurance subdataset
-                with rasterio.open(qa_gdal_path) as qa_src:
-                    qa_array = qa_src.read(1)
+            # apply mask to dataset
+            ndvi_array[qa_mask] = -9999
 
-                    # create mask array using our chosen mask values
-                    qa_mask = self.create_mask(qa_array, qa_mask_vals)
+            ndvi_array[np.where((ndvi_array < 0) & (ndvi_array > -9999))] = 0
+            ndvi_array[np.where(ndvi_array > 10000)] = 10000
 
-                    # apply mask to dataset
-                    ndvi_array[qa_mask] = -9999
+            profile = {
+                "count": 1,
+                "driver": "COG",
+                "compress": "LZW",
+                "dtype": "int16",
+                "nodata": -9999,
+                "height": 3600,
+                "width": 7200,
+                "crs": CRS.from_epsg(4326),
+                "transform": LTDR_TRANSFORM,
+            }
 
-                ndvi_array[np.where((ndvi_array < 0) & (ndvi_array > -9999))] = 0
-                ndvi_array[np.where(ndvi_array > 10000)] = 10000
-
-                profile = {
-                    "count": 1,
-                    "driver": "COG",
-                    "compress": "LZW",
-                    "dtype": "int16",
-                    "nodata": -9999,
-                    "height": 3600,
-                    "width": 7200,
-                    "crs": CRS.from_epsg(4326),
-                    "transform": ndvi_src.transform,
-                }
-
-                with self.tmp_to_dst_file(output_path) as dst_path:
-                    with rasterio.open(dst_path, "w", **profile) as dst:
-                        # for some reason rasterio raises an exception if we don't specify that there is one index
-                        dst.write(ndvi_array, indexes=1)
+            with self.tmp_to_dst_file(output_path) as dst_path:
+                with rasterio.open(dst_path, "w", **profile) as dst:
+                    # for some reason rasterio raises an exception if we don't specify that there is one index
+                    dst.write(ndvi_array, indexes=1)
 
     def process_monthly_data(self, year_month, month_files, month_path):
         logger = self.get_logger()
@@ -474,7 +510,7 @@ class LTDR_NDVI(Dataset):
 
         month_df["output_path"] = month_df.apply(
             lambda x: (
-                self.output_dir / "monthly/avhrr_ndvi_v5_{}.tif".format(x["year_month"])
+                self.output_dir / "monthly/avhrr_ndvi_{}.tif".format(x["year_month"])
             ).as_posix(),
             axis=1,
         )
@@ -488,7 +524,7 @@ class LTDR_NDVI(Dataset):
         year_df.columns = ["year", "month_path_list", "count"]
 
         year_df["output_path"] = year_df["year"].apply(
-            lambda x: (self.output_dir / f"yearly/avhrr_ndvi_v5_{x}.tif").as_posix()
+            lambda x: (self.output_dir / f"yearly/avhrr_ndvi_{x}.tif").as_posix()
         )
 
         # Make _qlist arrays, which are handled by prep_xxx_data functions as lists of tasks
@@ -532,5 +568,9 @@ else:
 
 
 if __name__ == "__main__":
+    import dotenv
+    dotenv.load_dotenv()
     config = get_config(LTDR_NDVI_Configuration)
+    # secrets come from the gitignored .env for local runs
+    config.earthdata_token = os.environ.get("earthdata_token")
     LTDR_NDVI(config).run(config.run)

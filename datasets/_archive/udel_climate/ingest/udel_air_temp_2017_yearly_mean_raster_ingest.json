@@ -1,0 +1,64 @@
+{
+    "active": true,
+    "public": true,
+    "is_global": true,
+    "path": "/data/datasets/udel_climate/air_temp_2017/yearly/mean",
+    "type": "raster",
+    "file_extension": ".tif",
+    "file_mask": "air_temp_YYYY_mean.tif",
+    "name": "udel_air_temp_v501_mean",
+    "short_name": "UDel Air Temperature v5.01 Annual Mean",
+    "title": "Air Temperature (Yearly Average) - UDel",
+    "description": "Average monthly air temperature per year in degrees Celsius. Created using UDel Air Temperature dataset (v5.01)",
+    "details": "Note: This dataset will not be updated with new years of data. The UDel Air Temperature dataset is no longer being maintained.",
+    "processing_class": "zonal_stats",
+    "processing_options": [
+        {
+            "function": "rasterstats_default_max",
+            "short_name": "max",
+            "description": "maximum air temperature per unit of analysis",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        },
+        {
+            "function": "rasterstats_default_mean",
+            "short_name": "mean",
+            "description": "average air temperature per unit of analysis",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        },
+        {
+            "function": "rasterstats_default_min",
+            "short_name": "min",
+            "description": "minimum air temperature per unit of analysis",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        }
+    ],
+    "other": {
+        "resolution": 0.5
+    },
+    "variable_factor": 1,
+    "variable_description": "degrees Celsius",
+    "mapped": false,
+    "mappings": {},
+    "citation": "Willmott, C. J. and K. Matsuura (2001) Terrestrial Air Temperature and Precipitation: Monthly and Annual Time Series (1950 - 1999), http://climate.geog.udel.edu/~climate/html_pages/README.ghcn_ts2.html.",
+    "source_url": "http://climate.geog.udel.edu/~climate/html_pages/download.html",
+    "source_name": "University of Delaware",
+    "license": "Citation",
+    "license_url": "http://climate.geog.udel.edu/~climate/",
+    "tags": [
+        "temperature",
+        "udel",
+        "climate",
+        "environment"
+    ],
+    "ingest_src": null,
+    "coverage_dependency": null
+}

@@ -1,0 +1,64 @@
+{
+    "active": true,
+    "public": true,
+    "is_global": true,
+    "path": "/data/datasets/kummu_gdp/v4/gdp_total",
+    "type": "raster",
+    "file_extension": ".tif",
+    "file_mask": "kummu_gdp_total_YYYY.tif",
+    "name": "kummu_gdp_total_v4",
+    "short_name": "Total GDP (PPP, Kummu 2025)",
+    "title": "Total GDP (PPP), Gridded",
+    "description": "Total GDP at purchasing power parity, in 2021 international dollars, on a global 30 arc-second (~900m) grid, for 1990, 1995, 2000, 2005, 2010, 2015, 2020 and 2024: downscaled admin 2 GDP per capita times gridded population.",
+    "details": "Each year is one band of the source multiband raster (rast_gdpTot_1990_2024_30arcsec.tif, Zenodo record v4), written as its own file. No other processing. The 2024 values use 2025 population.",
+    "processing_class": "zonal_stats",
+    "processing_options": [
+        {
+            "function": "rasterstats_default_sum",
+            "short_name": "sum",
+            "description": "Total GDP {{{The GDP added up over the whole feature, in 2021 international dollars.}}}",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        },
+        {
+            "function": "rasterstats_default_mean",
+            "short_name": "mean",
+            "description": "Average GDP per grid cell {{{The average GDP per 30 arc-second grid cell across the feature, in 2021 international dollars.}}}",
+            "kwargs": {},
+            "active": true,
+            "public": false,
+            "result_type": "float"
+        },
+        {
+            "function": "rasterstats_default_count",
+            "short_name": "count",
+            "description": "total count of pixels per unit of analysis",
+            "kwargs": {},
+            "active": true,
+            "public": false,
+            "result_type": "int"
+        }
+    ],
+    "other": {
+        "resolution": 0.0083333333
+    },
+    "variable_factor": 1,
+    "variable_description": "GDP (PPP, 2021 international dollars)",
+    "mapped": false,
+    "mappings": {},
+    "citation": "Kummu, M., Kosonen, M. & Masoumzadeh Sayyar, S. (2025). Downscaled gridded global dataset for gross domestic product (GDP) per capita PPP over 1990-2022. Scientific Data, 12, 178. https://doi.org/10.1038/s41597-025-04487-x",
+    "source_url": "https://doi.org/10.5281/zenodo.18429133",
+    "source_name": "Kummu, M., Kosonen, M. and Masoumzadeh Sayyar, S. (Aalto University)",
+    "license": "CC-BY-4.0",
+    "license_url": "https://zenodo.org/records/18429133",
+    "tags": [
+        "gdp",
+        "economy",
+        "ppp",
+        "kummu"
+    ],
+    "ingest_src": null,
+    "coverage_dependency": null
+}

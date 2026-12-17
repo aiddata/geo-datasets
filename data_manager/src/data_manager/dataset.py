@@ -2,6 +2,7 @@ import csv
 import logging
 import multiprocessing
 import os
+import re
 import shutil
 import time
 from abc import ABC, abstractmethod
@@ -193,6 +194,14 @@ class Dataset(ABC):
             for warning in warnings:
                 logger.warning(f"Warning encountered when validating COG: {warning}")
 
+        # mkstemp creates files with mode 0600 and shutil.move preserves it,
+        # which would leave files on shared storage unreadable by the group.
+        # Widen to what a plain open() would have produced under the current
+        # umask, so using this context manager doesn't change file permissions.
+        umask = os.umask(0)
+        os.umask(umask)
+        os.chmod(tmp_path, 0o666 & ~umask)
+
         # move file from tmp_path to final_dst
         try:
             logger.debug(f"Attempting to move {tmp_path} to {str(final_dst)}")
@@ -205,6 +214,13 @@ class Dataset(ABC):
             logger.debug(
                 f"Successfully transferred {tmp_path} to final destination {str(final_dst)}"
             )
+
+        # remove the per-file temporary subdirectory; if the move failed the
+        # directory is not empty, and is deliberately left behind for debugging
+        try:
+            os.rmdir(tmp_sub_dir)
+        except OSError:
+            pass
 
     def error_wrapper(self, func: Callable, args: Dict[str, Any]):
         """
@@ -322,29 +338,22 @@ class Dataset(ABC):
 
         results = []
 
-        states = [(i[0], i[1].wait()) for i in futures]
+        for ix, (inputs, future) in enumerate(futures):
+            # in Prefect 3, wait() blocks until the state is terminal and returns None,
+            # so the state has to be read off the future afterwards
+            future.wait()
+            state = future.state
 
-        while states:
-            for ix, (inputs, state) in enumerate(states):
-                if state.is_completed():
-                    # print('complete', ix, inputs)
-                    logger.info(f"complete - {ix} - {inputs}")
-
-                    results.append(TaskResult(0, "Success", inputs, state.result()))
-                elif state.is_failed() or state.is_crashed() or state.is_cancelled():
-                    # print('fail', ix, inputs)
-                    logger.info(f"fail - {ix} - {inputs}")
-
-                    try:
-                        msg = repr(state.result(raise_on_failure=True))
-                    except Exception as e:
-                        msg = f"Unable to retrieve error message - {e}"
-                    results.append(TaskResult(1, msg, inputs, None))
-                else:
-                    # print('not ready', ix, inputs)
-                    continue
-                _ = states.pop(ix)
-            time.sleep(5)
+            if state.is_completed():
+                logger.info(f"complete - {ix} - {inputs}")
+                results.append(TaskResult(0, "Success", inputs, state.result()))
+            else:
+                logger.info(f"fail - {ix} - {inputs}")
+                try:
+                    msg = repr(state.result(raise_on_failure=True))
+                except Exception as e:
+                    msg = f"Unable to retrieve error message - {e}"
+                results.append(TaskResult(1, msg, inputs, None))
 
         # for inputs, future in futures:
         #     state = future.wait(60*60*2)
@@ -436,9 +445,9 @@ class Dataset(ABC):
             retry_delay: Delay (in seconds) to wait between task retries.
             force_sequential: If set to `True`, all tasks in this run will be run in sequence, regardless of backend.
             force_serial: If set to `True`, all tasks will be run locally (using the internal "serial runner") rather than with this Dataset's usual backend. **Please avoid using this parameter, it will likely be deprecated soon!**
-            max_workers: Maximum number of tasks to run at once, if using a concurrent mode. This value will not override `force_sequential` or `force_serial`. **Warning: This is not yet supported by the Prefect backend. We hope to fix this soon.**
-            prefect_concurrency_tag: If using the Prefect backend, this tag will be used to limit the concurrency of this task. **This will eventually be deprecated in favor of `max_workers` once we have implemented that for the Prefect backend.**
-            prefect_concurrency_task_value: If using the Prefect backend, this sets the maximum number of tasks to run at once, similar to `max_workers`. **See warning above.**
+            max_workers: Maximum number of tasks to run at once, if using a concurrent mode. This value will not override `force_sequential` or `force_serial`.
+            prefect_concurrency_tag: If using the Prefect backend, this tag will be used to limit the concurrency of this task, using a global concurrency limit shared across flow runs.
+            prefect_concurrency_task_value: If using the Prefect backend, this sets how many slots of `prefect_concurrency_tag` each task occupies.
         """
 
         timestamp = datetime.today()
@@ -689,17 +698,12 @@ class Dataset(ABC):
             self.backend = "prefect"
 
             from prefect import flow
-            from prefect.task_runners import (  # , ThreadPoolTaskRunner
-                ConcurrentTaskRunner,
-                SequentialTaskRunner,
-            )
+            from prefect.task_runners import ThreadPoolTaskRunner
 
             if params.task_runner == "sequential":
-                tr = SequentialTaskRunner
+                tr = ThreadPoolTaskRunner(max_workers=1)
             elif params.task_runner == "concurrent" or params.task_runner is None:
-                # placeholder for actual ThreadPoolTaskRunner release in future Prefect versions
-                # tr = ThreadPoolTaskRunner(max_workers=max_workers)
-                tr = ConcurrentTaskRunner()
+                tr = ThreadPoolTaskRunner(max_workers=max_workers)
 
             elif params.task_runner == "dask":
                 from prefect_dask import DaskTaskRunner
@@ -728,29 +732,58 @@ class Dataset(ABC):
                 from dask_kubernetes.operator import KubeCluster, make_cluster_spec
                 from prefect_dask import DaskTaskRunner
 
-                spec = make_cluster_spec(name="selector-example", n_workers=2)
-                spec["spec"]["worker"]["spec"]["containers"][0][
-                    "image"
-                ] = "docker.io/jacobwhall/geodata-dask"
-                spec["spec"]["worker"]["spec"]["containers"][0][
-                    "imagePullPolicy"
-                ] = "Always"
-                spec["spec"]["worker"]["spec"]["containers"][0]["env"] = [
-                    {
-                        "name": "DATA_MANAGER_VERSION",
-                        "value": os.environ["DATA_MANAGER_VERSION"],
-                    }
-                ]
-                spec["spec"]["worker"]["spec"]["containers"][0]["volumeMounts"] = [
-                    {"name": "sciclone", "mountPath": "/sciclone"}
-                ]
+                if not params.worker_image:
+                    raise ValueError(
+                        "worker_image is not set - deploy this dataset with "
+                        "scripts/deploy.py, which sets it automatically from "
+                        "[deploy].image_tag."
+                    )
 
-                spec["spec"]["worker"]["spec"]["volumes"] = [
+                # Scheduler and worker pods use the same image as the flow-run
+                # pod (the client), so dask/distributed versions match across
+                # all three - a mismatch there breaks the distributed
+                # protocol - and so data_manager and the dataset's own code
+                # are consistently available to workers as well.
+                # TODO: "nova-geodata-prod" is the actual name of the (only)
+                # PVC in use; it isn't a prod-vs-staging distinction (that's
+                # just a directory convention within it - see
+                # kubernetes/utilities/base-job-template.json). Revisit
+                # renaming it to something less misleading, e.g. "nova-geodata".
+                volumes = [
                     {
                         "name": "sciclone",
                         "persistentVolumeClaim": {"claimName": "nova-geodata-prod"},
                     }
                 ]
+                # matches the flow-run pod's own mount path (see
+                # kubernetes/utilities/base-job-template.json) so that
+                # raw_dir/output_dir paths resolve identically for workers -
+                # must stay in sync with that file's mountPath
+                volume_mounts = [
+                    {"name": "sciclone", "mountPath": "/sciclone/nova/REU/geo"}
+                ]
+                # dask worker/scheduler pods do the same disk-heavy raster
+                # work as the flow-run pod, which needed an explicit
+                # ephemeral-storage request after being evicted under node
+                # disk pressure with none set (see base-job-template.json)
+                resources = {
+                    "requests": {"ephemeral-storage": "10Gi"},
+                    "limits": {"ephemeral-storage": "20Gi"},
+                }
+
+                # DaskCluster is a Kubernetes custom resource, so its name
+                # must be a valid DNS-1123 label - self.name (e.g. "OCO-2
+                # Carbon Dioxide") isn't
+                name_slug = re.sub(r"[^a-z0-9]+", "-", self.name.lower()).strip("-")
+                spec = make_cluster_spec(name=f"dask-{name_slug}", n_workers=2)
+                for role in ("scheduler", "worker"):
+                    container = spec["spec"][role]["spec"]["containers"][0]
+                    container["image"] = params.worker_image
+                    container["imagePullPolicy"] = "IfNotPresent"
+                    container["volumeMounts"] = volume_mounts
+                    container["resources"] = resources
+                spec["spec"]["scheduler"]["spec"]["volumes"] = volumes
+                spec["spec"]["worker"]["spec"]["volumes"] = volumes
 
                 dask_task_runner_kwargs = {
                     "cluster_class": KubeCluster,

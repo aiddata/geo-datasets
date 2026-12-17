@@ -24,6 +24,7 @@ prefect agent start -q 'work_queue_name'
 """
 
 import inspect
+import json
 import os
 import sys
 import tomllib
@@ -52,19 +53,34 @@ sys.path.insert(
     ),
 )
 
-from main import get_config
-
 config_file = dataset_dir / "config.toml"
 with open(config_file, "rb") as src:
     config = tomllib.load(src)
 
+# check for .env file and load it if present
+if (dataset_dir / ".env").exists():
+    with open(dataset_dir / ".env", "r") as f:
+        for line in f:
+            if "=" in line:
+                key, value = line.strip().split("=", 1)
+                config[key] = value
+
+# check for box_config.json and, if present, minify and pass it as the
+# "box_config" parameter (some datasets, e.g. pm25, expect a Box JWT
+# app-auth JSON string rather than a nested config.toml table)
+if (dataset_dir / "box_config.json").exists():
+    with open(dataset_dir / "box_config.json", "r") as f:
+        config["box_config"] = json.dumps(json.load(f))
+
 # load flow
 module_name = config["deploy"]["flow_file_name"]
 flow_name = config["deploy"]["flow_name"]
-flow_image = "docker.io/jacobwhall/geodata-container:{}".format(
-    config["deploy"]["image_tag"]
-)
-data_manager_version = config["deploy"]["data_manager_version"]
+flow_image = "ghcr.io/aiddata/geo-datasets:{}".format(config["deploy"]["image_tag"])
+
+# for the "kubernetes" task runner, dask scheduler/worker pods should use the
+# same image as the flow-run pod itself, so they have a matching data_manager
+# version and Python environment
+config.setdefault("run", {})["worker_image"] = flow_image
 
 
 # create and load storage block
@@ -108,8 +124,10 @@ flow.from_source(
     name=dataset_name,
     work_pool_name=config["deploy"]["work_pool"],
     image=flow_image,
-    job_variables={"env": {"DATA_MANAGER_VERSION": data_manager_version}},
     parameters={"config": config},
-    version=config["deploy"]["version"],
+    version=str(config["deploy"]["version"]),
+    # The image is built and pushed by CI (.github/workflows/build-image.yml),
+    # so deploying must neither rebuild it nor try to push it.
     build=False,
+    push=False,
 )

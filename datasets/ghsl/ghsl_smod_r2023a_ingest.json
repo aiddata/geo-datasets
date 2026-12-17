@@ -1,0 +1,60 @@
+{
+    "active": true,
+    "public": true,
+    "is_global": true,
+    "path": "/data/datasets/ghsl/r2023a/smod",
+    "type": "raster",
+    "file_extension": ".tif",
+    "file_mask": "ghsl_smod_r2023a_YYYY.tif",
+    "name": "ghsl_smod_r2023a",
+    "short_name": "GHSL Degree of Urbanisation",
+    "title": "Degree of Urbanisation (GHS-SMOD R2023A)",
+    "description": "Degree of Urbanisation class of each 1km cell from the JRC Global Human Settlement Layer settlement model (GHS-SMOD R2023A), 1975-2030 every 5 years. Cells are classed as urban centre, dense, semi-dense or suburban urban cluster, rural cluster, low or very low density rural, or water, following the UN Statistical Commission's Degree of Urbanisation method applied to GHS-POP and GHS-BUILT-S. Epochs are every 5 years from 1975 to 2030; 2025 and 2030 are JRC projections, not observations.",
+    "details": "Each boundary gets the number of 30 arc-second grid cells in each class. Classes 30, 23, 22 and 21 form the urban domain (urban centres plus urban clusters, i.e. cities, towns and suburbs) and 13, 12, 11 and 10 the rural domain. Counts are of cells, not people. The 30 arc-second layer is JRC's nearest-neighbour warp of its 1km Mollweide grid; about 10,000 cells JRC left as 0 are treated as no data.",
+    "processing_class": "zonal_stats",
+    "processing_options": [
+        {
+            "function": "rasterstats_default_categorical",
+            "short_name": "categorical",
+            "description": "Count of cells in each Degree of Urbanisation class {{{How many grid cells in the feature fall in each class, from urban centre to very low density rural and water, with one column per class.}}}",
+            "kwargs": {
+                "nodata": -200
+            },
+            "active": true,
+            "public": true,
+            "result_type": "int"
+        }
+    ],
+    "other": {
+        "resolution": 0.00833
+    },
+    "variable_factor": 1,
+    "variable_description": "Degree of Urbanisation class",
+    "mapped": true,
+    "mappings": {
+        "water": 10,
+        "very_low_density_rural": 11,
+        "low_density_rural": 12,
+        "rural_cluster": 13,
+        "suburban_or_peri_urban": 21,
+        "semi_dense_urban_cluster": 22,
+        "dense_urban_cluster": 23,
+        "urban_centre": 30
+    },
+    "citation": "Schiavina, M., Melchiorri, M., Pesaresi, M. (2023): GHS-SMOD R2023A - GHS settlement layers, application of the Degree of Urbanisation methodology (stage I) to GHS-POP R2023A and GHS-BUILT-S R2023A, multitemporal (1975-2030). European Commission, Joint Research Centre (JRC). doi:10.2905/A0DF7A6F-49DE-46EA-9BDE-563437A6E2BA. Concept and methodology: Pesaresi, M., Schiavina, M., Politis, P., Freire, S., Krasnodebska, K., Uhl, J. H., Carioli, A., et al. (2024). Advances on the Global Human Settlement Layer by Joint Assessment of Earth Observation and Population Survey Data. International Journal of Digital Earth 17(1). doi:10.1080/17538947.2024.2390454",
+    "source_url": "https://human-settlement.emergency.copernicus.eu/ghs_smod2023.php",
+    "source_name": "European Commission, Joint Research Centre (JRC) - Global Human Settlement Layer",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "tags": [
+        "ghsl",
+        "urbanisation",
+        "urban",
+        "rural",
+        "settlement",
+        "jrc",
+        "yearly"
+    ],
+    "ingest_src": null,
+    "coverage_dependency": null
+}

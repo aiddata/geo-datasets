@@ -1,0 +1,31 @@
+{
+    "active": true,
+    "public": true,
+    "is_global": true,
+    "name": "landmarkmap_ipcl_boundary",
+    "short_name": "IPCL Boundary",
+    "path": "/data/boundaries/landmarkmap/landmarkmap_ipcl.gpkg",
+    "file_extension": ".gpkg",
+    "file_mask": "None",
+    "title": "LandMark: Indigenous Peoples' and Community Lands",
+    "description": "Mapped extents of Indigenous Peoples' and local community lands and territories from LandMark.",
+    "details": "Includes both polygons and points (points buffered to small polygons). The underlying Indigenous and community land boundaries are drawn from LandMark and its contributing providers and represent a first reference, not a definitive or verified source of truth on land tenure. The absence of a boundary does not indicate the absence of Indigenous or community land, and coverage is incomplete and unevenly sourced across regions. Any use that could affect these lands or communities requires independent verification (e.g., ground-truthing) rather than reliance on these boundaries alone. See the LandMark website for more information on the data, its sources, and appropriate use: https://landmarkmap.org/.",
+    "tags": [
+        "landmark",
+        "indigenous",
+        "community lands",
+        "land tenure"
+    ],
+    "citation": "LandMark: The Global Platform of Indigenous and Community Lands. https://landmarkmap.org/",
+    "source_name": "LandMark",
+    "source_url": "https://landmarkmap.org/",
+    "license": "CC-BY-4.0",
+    "license_url": "https://landmarkmap.org/data-methods",
+    "other": {},
+    "spatial_extent": "",
+    "ingest_src": null,
+    "group_name": "landmarkmap",
+    "group_title": "LandMark: Indigenous Peoples' and Community Lands",
+    "group_class": "parent",
+    "group_level": null
+}

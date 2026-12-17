@@ -1,0 +1,72 @@
+{
+    "active": true,
+    "public": true,
+    "is_global": true,
+    "path": "/data/datasets/malaria_atlas_project/pf_incidence_rate_202608",
+    "type": "raster",
+    "file_extension": ".tif",
+    "file_mask": "2026_GBD2025_Global_Pf_Incidence_Rate_YYYY.tif",
+    "name": "map_pf_incidence_rate_202608",
+    "short_name": "Malaria Atlas: Pf Incidence Rate",
+    "title": "Malaria Atlas Project - Malaria (Pf) Incidence Rate",
+    "description": "Raw value is the estimated rate per person. Multiply by 1,000 to get the number of newly diagnosed Malaria (Plasmodium falciparum) cases per 1,000 population, in a given year",
+    "details": "",
+    "processing_class": "zonal_stats",
+    "processing_options": [
+        {
+            "function": "rasterstats_default_mean",
+            "short_name": "mean",
+            "description": "Average malaria incidence rate {{{The average malaria incidence rate across the feature, as cases per person per year.}}}",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        },
+        {
+            "function": "rasterstats_default_min",
+            "short_name": "min",
+            "description": "Minimum malaria incidence rate {{{The lowest malaria incidence rate found anywhere in the feature, as cases per person per year.}}}",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        },
+        {
+            "function": "rasterstats_default_max",
+            "short_name": "max",
+            "description": "Maximum malaria incidence rate {{{The highest malaria incidence rate found anywhere in the feature, as cases per person per year.}}}",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        },
+        {
+            "function": "rasterstats_default_count",
+            "short_name": "count",
+            "description": "total count of pixels per unit of analysis",
+            "kwargs": {},
+            "active": true,
+            "public": false,
+            "result_type": "int"
+        }
+    ],
+    "other": {
+        "resolution": 0.041666667
+    },
+    "variable_factor": 1000,
+    "variable_description": "Raw value is rate per person. Multiply by 1,000 to get rate per 1,000 people",
+    "mapped": false,
+    "mappings": {},
+    "citation": "Hay, S.I. and Snow, R.W., 2006. The Malaria Atlas Project: developing global maps of malaria risk. PLoS medicine, 3(12), p.e473.",
+    "source_url": "https://data.malariaatlas.org/",
+    "source_name": "Malaria Atlas Project",
+    "license": "CC-BY-3.0",
+    "license_url": "https://malariaatlas.org/open-access-policy/",
+    "tags": [
+        "malaria",
+        "health",
+        "welfare"
+    ],
+    "ingest_src": null,
+    "coverage_dependency": null
+}

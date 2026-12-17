@@ -1,31 +1,33 @@
+# DMSP-like Nighttime Lights Derived from VNL (DVNL)
 
-## DMSP-like Nighttime Lights Derived from VNL (DVNL)
+DMSP-like nighttime lights derived from VIIRS, from the [Earth Observation Group](https://payneinstitute.mines.edu/eog/) (available years 2013-2019).
 
-Data from [Earth Observation Group](https://payneinstitute.mines.edu/eog/)
+## Authentication
 
-To run:
-1.  If on HPC (vortex-alpha nodes), prepare modules and base environment
-```
-source "/opt/anaconda3-2021.05/etc/profile.d/conda.csh"
-module unload gcc/4.7.3 python/2.7.8 openmpi-1.10.0-gcc mpi4py-2.0.0-gcc acml/5.3.1 numpy/1.9.2 gdal-nograss/1.11.2 proj/4.7.0 geos/3.5.0
-module load gcc/9.3.0 openmpi/3.1.4/gcc-9.3.0 anaconda3/2021.05
-```
+EOG (eogdata.mines.edu) moved programmatic access behind a paid tier, so
+downloads now use a browser **session cookie**. Because the session times out
+quickly when idle, a background thread pings EOG every 30 seconds to keep it
+warm during a run — so **grab the cookie immediately before running**.
 
-2. Create Conda environment (if does not exist yet):
-```
-conda create -n va_geo python=3.9 -c conda-forge
-conda activate va_geo
-conda install -c conda-forge rasterio pandas geopandas shapely fiona pyproj requests prefect prefect-dask dask-jobqueue
-```
+1. Log in at [https://eogdata.mines.edu](https://eogdata.mines.edu).
+2. In DevTools → Application → Cookies → `eogdata.mines.edu`, copy the value of the `mod_auth_openidc_session` cookie.
+3. Put it in a gitignored `.env` in this directory:
+   ```
+   mod_auth_openidc_session=<the cookie value>
+   ```
+   For a Prefect deployment it is supplied as the `mod_auth_openidc_session` parameter (overlaid from `.env` at deploy time).
 
-3. Load Conda environment:
-```
-conda activate va_geo
-```
+If a run fails with a "redirected to login" error, the cookie has expired —
+grab a fresh one and rerun.
 
-4. Update config options in `config.ini`
+## Quick start
 
-5. Run `main.py`:
-```
- python main.py
-```
+1. Review and edit the variables in `config.toml` as needed
+    - `years` is a comma-separated list of years to download and process
+    - `mod_auth_openidc_session` — the EOG cookie; leave the `<ADD-…>` placeholder in `config.toml` and set the real value in `.env` (see Authentication)
+    - `raw_dir` / `output_dir` are the download and output directories
+    - `overwrite_download` / `overwrite_processing`, if true, overwrite existing files rather than skip them
+
+## Important notes
+
+- Processing converts each annual raster to a Cloud Optimized GeoTIFF.

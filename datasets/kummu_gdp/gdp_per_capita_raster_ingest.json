@@ -1,0 +1,74 @@
+{
+    "active": true,
+    "public": true,
+    "is_global": true,
+    "path": "/data/datasets/kummu_gdp/v4/gdp_per_capita",
+    "type": "raster",
+    "file_extension": ".tif",
+    "file_mask": "kummu_gdp_per_capita_YYYY.tif",
+    "name": "kummu_gdp_per_capita_v4",
+    "short_name": "GDP per Capita (PPP, Kummu 2025)",
+    "title": "GDP per Capita (PPP), Downscaled",
+    "description": "GDP per capita at purchasing power parity, in 2021 international dollars, downscaled from admin 2 units to a global 5 arc-minute (~9km) grid, yearly 1990-2024.",
+    "details": "Each year is one band of the source multiband raster (rast_adm2_gdp_perCapita_1990_2024.tif, Zenodo record v4), written as its own file. No other processing.",
+    "processing_class": "zonal_stats",
+    "processing_options": [
+        {
+            "function": "rasterstats_default_mean",
+            "short_name": "mean",
+            "description": "Average GDP per capita {{{The average of the grid's GDP per capita values across the feature, in 2021 international dollars. Not weighted by population.}}}",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        },
+        {
+            "function": "rasterstats_default_max",
+            "short_name": "max",
+            "description": "Highest GDP per capita {{{The highest GDP per capita found anywhere in the feature, in 2021 international dollars.}}}",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        },
+        {
+            "function": "rasterstats_default_min",
+            "short_name": "min",
+            "description": "Lowest GDP per capita {{{The lowest GDP per capita found anywhere in the feature, in 2021 international dollars.}}}",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        },
+        {
+            "function": "rasterstats_default_count",
+            "short_name": "count",
+            "description": "total count of pixels per unit of analysis",
+            "kwargs": {},
+            "active": true,
+            "public": false,
+            "result_type": "int"
+        }
+    ],
+    "other": {
+        "resolution": 0.0833333333
+    },
+    "variable_factor": 1,
+    "variable_description": "GDP per capita (PPP, 2021 international dollars)",
+    "mapped": false,
+    "mappings": {},
+    "citation": "Kummu, M., Kosonen, M. & Masoumzadeh Sayyar, S. (2025). Downscaled gridded global dataset for gross domestic product (GDP) per capita PPP over 1990-2022. Scientific Data, 12, 178. https://doi.org/10.1038/s41597-025-04487-x",
+    "source_url": "https://doi.org/10.5281/zenodo.18429133",
+    "source_name": "Kummu, M., Kosonen, M. and Masoumzadeh Sayyar, S. (Aalto University)",
+    "license": "CC-BY-4.0",
+    "license_url": "https://zenodo.org/records/18429133",
+    "tags": [
+        "gdp",
+        "economy",
+        "income",
+        "ppp",
+        "kummu"
+    ],
+    "ingest_src": null,
+    "coverage_dependency": null
+}

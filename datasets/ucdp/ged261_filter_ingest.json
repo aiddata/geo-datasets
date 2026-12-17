@@ -1,0 +1,253 @@
+{
+    "active": true,
+    "public": true,
+    "is_global": false,
+    "path": "/data/datasets/ucdp/ged261.gpkg",
+    "type": "feature",
+    "file_extension": ".gpkg",
+    "file_mask": "None",
+    "name": "ucdp_ged261",
+    "short_name": "ucdp_ged261",
+    "title": "UCDP Conflict Deaths (v26.1)",
+    "description": "Number of total fatalities resulting from conflict events based on the UCDP Georeferenced Event Dataset (GED) global version 26.1.",
+    "details": "",
+    "processing_class": "filter_and_agg",
+    "processing_options": [
+        {
+            "function": "ged261_dynamic_filter_and_agg",
+            "short_name": "ged261_filter_agg",
+            "description": "Filter projects based on user selection and aggregate selected category of deaths",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "int"
+        }
+    ],
+    "other": {
+        "outcomes": {
+            "deaths_a": "Deaths Side A",
+            "deaths_b": "Deaths Side B",
+            "deaths_civilians": "Civilian Deaths",
+            "deaths_unknown": "Unknown Deaths",
+            "best": "Best Estimate of Total Deaths",
+            "high": "High Estimate of Total Deaths",
+            "low": "Low Estimate of Total Deaths"
+        },
+        "filters": {
+            "year": {
+                "display": "Year",
+                "aggregate": false,
+                "type": "categorical",
+                "categories": [
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025
+                ]
+            },
+            "active_year": {
+                "display": "Active Year",
+                "aggregate": true,
+                "type": "categorical",
+                "categories": [
+                    false,
+                    true
+                ]
+            },
+            "type_of_violence": {
+                "display": "Type of Violence",
+                "aggregate": true,
+                "type": "categorical",
+                "categories": [
+                    1,
+                    2,
+                    3
+                ]
+            },
+            "number_of_sources": {
+                "display": "Number of Sources",
+                "aggregate": true,
+                "type": "categorical",
+                "categories": [
+                    -1,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30,
+                    31,
+                    32,
+                    33,
+                    34,
+                    35,
+                    36,
+                    37,
+                    38,
+                    39,
+                    42,
+                    43,
+                    44,
+                    47,
+                    51,
+                    57,
+                    61,
+                    68,
+                    75,
+                    81,
+                    83,
+                    84,
+                    87,
+                    108,
+                    149,
+                    361
+                ]
+            },
+            "where_prec": {
+                "display": "Location Precision",
+                "aggregate": true,
+                "type": "categorical",
+                "categories": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ]
+            },
+            "event_clarity": {
+                "display": "Event Clarity",
+                "aggregate": true,
+                "type": "categorical",
+                "categories": [
+                    1,
+                    2
+                ]
+            },
+            "deaths_a": {
+                "display": "Deaths Side A",
+                "aggregate": true,
+                "type": "range",
+                "min": 0,
+                "max": 121848
+            },
+            "deaths_b": {
+                "display": "Deaths Side B",
+                "aggregate": true,
+                "type": "range",
+                "min": 0,
+                "max": 19874
+            },
+            "deaths_civilians": {
+                "display": "Civilian Deaths",
+                "aggregate": true,
+                "type": "range",
+                "min": 0,
+                "max": 40000
+            },
+            "deaths_unknown": {
+                "display": "Unknown Deaths",
+                "aggregate": true,
+                "type": "range",
+                "min": 0,
+                "max": 48183
+            },
+            "best": {
+                "display": "Best Estimate of Total Deaths",
+                "aggregate": true,
+                "type": "range",
+                "min": 0,
+                "max": 121848
+            },
+            "high": {
+                "display": "High Estimate of Total Deaths",
+                "aggregate": true,
+                "type": "range",
+                "min": 0,
+                "max": 121848
+            },
+            "low": {
+                "display": "Low Estimate of Total Deaths",
+                "aggregate": true,
+                "type": "range",
+                "min": 0,
+                "max": 121848
+            }
+        }
+    },
+    "variable_factor": 1,
+    "variable_description": "count of deaths",
+    "mapped": false,
+    "mappings": {},
+    "citation": "Sundberg, Ralph, and Erik Melander, 2013, 'Introducing the UCDP Georeferenced Event Dataset', Journal of Peace Research, vol.50, no.4, 523-532 \n H\u00f6gbladh Stina, 2026, 'UCDP GED Codebook version 26.1', Department of Peace and Conflict Research, Uppsala University",
+    "source_url": "https://ucdp.uu.se/downloads/",
+    "source_name": "UCDP",
+    "license": "CC-BY-4.0",
+    "license_url": "https://ucdp.uu.se/downloads/",
+    "tags": [
+        "ucdp",
+        "conflict",
+        "deaths"
+    ],
+    "ingest_src": null,
+    "coverage_dependency": null
+}

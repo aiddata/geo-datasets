@@ -1,0 +1,27 @@
+output_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/boundaries/priogrid"
+
+overwrite = false
+
+# Keep only PRIO-GRID's 64,818 land cells (from its v2 landarea variable);
+# false keeps all 259,200 cells
+land_only = true
+
+
+[run]
+max_workers = 1
+log_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/boundaries/priogrid/logs"
+
+
+[repo]
+url = "https://github.com/aiddata/geo-datasets.git"
+branch = "master"
+directory = "datasets/priogrid"
+
+
+[deploy]
+deployment_name = "priogrid"
+image_tag = "935f288"
+version = 1
+flow_file_name = "main"
+flow_name = "priogrid"
+work_pool = "geodata"

@@ -1,0 +1,142 @@
+{
+    "type": "dataset_group",
+    "group": {
+        "name": "map_travel_time_to_healthcare_2020",
+        "title": "Travel Time to Healthcare Facilities (2019)",
+        "description": "Estimated travel time in minutes to the nearest healthcare facility in 2019, by motorized transport or walking only, from the Malaria Atlas Project.",
+        "order": {
+            "Travel mode": [
+                "Motorized",
+                "Walking only"
+            ]
+        }
+    },
+    "defaults": {
+        "active": true,
+        "public": true,
+        "is_global": true,
+        "type": "raster",
+        "file_extension": ".tif",
+        "file_mask": "None",
+        "details": "",
+        "processing_class": "zonal_stats",
+        "other": {
+            "resolution": 0.008333333333333
+        },
+        "variable_factor": 1,
+        "variable_description": "time in minutes",
+        "mapped": false,
+        "mappings": {},
+        "citation": "D.J. Weiss, A. Nelson, C.A. Vargas-Ruiz, K. Gligoric, S. Bavadekar, E. Gabrilovich, A. Bertozzi-Villa, J. Rozier, H.S. Gibson, T. Shekel, C. Kamath, A. Lieber, K. Schulman, Y. Shao, V. Qarkaxhija, A.K. Nandi, S.H. Keddie, S. Rumisha, P. Amratia, R. Arambepola, E.G. Chestnutt, J.J. Millar, T.L. Symons, E. Cameron, K.E. Battle, S. Bhatt, and P.W. Gething. Global maps of travel time to healthcare facilities. (2020). Nature Medicine. doi:10.1038/s41591-020-1059-1.",
+        "source_url": "https://data.malariaatlas.org/",
+        "source_name": "Malaria Atlas Project",
+        "license": "CC-BY-3.0",
+        "license_url": "https://malariaatlas.org/open-access-policy/",
+        "tags": [
+            "accessibility",
+            "travel time",
+            "healthcare",
+            "malaria atlas project"
+        ],
+        "ingest_src": null,
+        "coverage_dependency": null
+    },
+    "members": [
+        {
+            "name": "map_motorized_travel_time_to_healthcare_2020",
+            "path": "/data/datasets/malaria_atlas_project/motorized_travel_time_to_healthcare_2020",
+            "short_name": "Motorized Travel Time to Healthcare 2020",
+            "title": "Motorized Travel Time to Healthcare Facilities (2019)",
+            "description": "Estimated motorized travel time (in minutes) to the nearest healthcare facility, for the year 2019.",
+            "processing_options": [
+                {
+                    "function": "rasterstats_default_mean",
+                    "short_name": "mean",
+                    "description": "Average motorized travel time to healthcare {{{The average motorized travel time to healthcare across the feature, in minutes.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_max",
+                    "short_name": "max",
+                    "description": "Maximum motorized travel time to healthcare {{{The highest motorized travel time to healthcare found anywhere in the feature, in minutes.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_min",
+                    "short_name": "min",
+                    "description": "Minimum motorized travel time to healthcare {{{The lowest motorized travel time to healthcare found anywhere in the feature, in minutes.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_count",
+                    "short_name": "count",
+                    "description": "total count of pixels per unit of analysis",
+                    "kwargs": {},
+                    "active": true,
+                    "public": false,
+                    "result_type": "int"
+                }
+            ],
+            "dimensions": {
+                "Travel mode": "Motorized"
+            }
+        },
+        {
+            "name": "map_walking_travel_time_to_healthcare_2020",
+            "path": "/data/datasets/malaria_atlas_project/walking_travel_time_to_healthcare_2020",
+            "short_name": "Walking Travel Time to Healthcare 2020",
+            "title": "Walking-Only Travel Time to Healthcare Facilities (2019)",
+            "description": "Estimated walking-only travel time (in minutes) to the nearest healthcare facility, for the year 2019.",
+            "processing_options": [
+                {
+                    "function": "rasterstats_default_mean",
+                    "short_name": "mean",
+                    "description": "Average walking travel time to healthcare {{{The average walking travel time to healthcare across the feature, in minutes.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_max",
+                    "short_name": "max",
+                    "description": "Maximum walking travel time to healthcare {{{The highest walking travel time to healthcare found anywhere in the feature, in minutes.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_min",
+                    "short_name": "min",
+                    "description": "Minimum walking travel time to healthcare {{{The lowest walking travel time to healthcare found anywhere in the feature, in minutes.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_count",
+                    "short_name": "count",
+                    "description": "total count of pixels per unit of analysis",
+                    "kwargs": {},
+                    "active": true,
+                    "public": false,
+                    "result_type": "int"
+                }
+            ],
+            "dimensions": {
+                "Travel mode": "Walking only"
+            }
+        }
+    ]
+}

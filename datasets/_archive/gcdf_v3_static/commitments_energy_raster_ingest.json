@@ -1,0 +1,55 @@
+{
+    "active": true,
+    "public": true,
+    "is_global": true,
+    "path": "/data/datasets/china_osm_v301_commitments_energy",
+    "type": "raster",
+    "file_extension": ".tif",
+    "file_mask": "None",
+    "name": "china_osm_v301_commitments_energy",
+    "short_name": "AidData China Finance v3.01: Energy Commitments",
+    "title": "Monetary value of Chinese ODA and OOF-financed energy projects (GeoGCDF v3.0.1)",
+    "description": "Monetary commitment value of Chinese ODA- and OOF-financed projects from AidData's Geospatial Global Chinese Development Finance Dataset v3.0.1. These constant 2021 USD values are associated with energy sector projects from the dataset for which locations were found using OpenStreetMap (OSM).",
+    "details": "",
+    "processing_class": "zonal_stats",
+    "processing_options": [
+        {
+            "function": "rasterstats_default_sum",
+            "short_name": "sum",
+            "description": "total commitment value (2021 USD) per unit of analysis",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        },
+        {
+            "function": "rasterstats_default_count",
+            "short_name": "count",
+            "description": "total count of pixels per unit of analysis",
+            "kwargs": {},
+            "active": true,
+            "public": false,
+            "result_type": "int"
+        }
+    ],
+    "other": {
+        "resolution": 0.00833
+    },
+    "variable_factor": 1,
+    "variable_description": "commitment value in 2021 USD",
+    "mapped": false,
+    "mappings": {},
+    "citation": "Goodman, S., Zhang, S., Malik, A.A., Parks, B.C., Hall, J. 2024. AidData's Geospatial Global Chinese Development Finance Dataset. Scientific Data. https://doi.org/10.1038/s41597-024-03341-w",
+    "source_url": "https://github.com/aiddata/gcdf-geospatial-data",
+    "source_name": "AidData",
+    "license": "ODC-By-1.0 / ODbL-1.0",
+    "license_url": "https://github.com/aiddata/gcdf-geospatial-data",
+    "tags": [
+        "aiddata",
+        "china",
+        "geocoded",
+        "osm"
+    ],
+    "ingest_src": null,
+    "coverage_dependency": null
+}

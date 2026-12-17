@@ -1,15 +1,23 @@
-username = "jacobhall"
-password = "PASSWORD"
+# NASA Earthdata Login bearer token for GES DISC. Create one at
+# https://urs.earthdata.nasa.gov (Generate Token) and put it in .env as
+# earthdata_token=<token>. Kept out of git; placeholder here.
+earthdata_token = "<ADD-EARTHDATA_TOKEN>"
 
-data_url = "https://oco2.gesdisc.eosdis.nasa.gov/data/OCO2_DATA/OCO2_L2_Lite_FP.11.1r/"
-raw_dir = "/sciclone/aiddata10/REU/geo/raw/gesdisc/OCO2_L2_Lite_FP.11.1r/"
-output_dir = "/sciclone/aiddata10/REU/geo/data/rasters/gesdisc/OCO2_L2_Lite_FP.11.1r/xco2"
+# GES DISC OCO2_L2_Lite_FP base path (version suffix appended per year). 11.3r
+# only reprocessed the most recent years, so earlier years use 11.2r.
+data_base_url = "https://oco2.gesdisc.eosdis.nasa.gov/data/OCO2_DATA/OCO2_L2_Lite_FP"
+base_version = "11.2r"
+recent_version = "11.3r"
+recent_start_year = 2024
+
+raw_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/gesdisc/OCO2_L2_Lite_FP/xco2"
+output_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/datasets/gesdisc/OCO2_L2_Lite_FP/xco2"
 
 overwrite_download = false
 overwrite_processing = false
 
 
-year_list = [ 2015, 2016, 2017, 2018, 2019, 2020, 2021 ]
+year_list = "2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025"
 
 # interpolation method for processing step
 interp_method = "linear"
@@ -24,9 +32,10 @@ run_g = true
 
 
 [run]
-max_workers = 6
-log_dir = "/sciclone/aiddata10/REU/geo/raw/gesdisc/OCO2_L2_Lite_FP.11.1r/logs"
-
+max_workers = 20
+log_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/gesdisc/OCO2_L2_Lite_FP.11.1r/logs"
+retries = 10
+task_runner = "concurrent"
 
 [repo]
 url = "https://github.com/aiddata/geo-datasets.git"
@@ -36,9 +45,8 @@ directory = "datasets/oco2"
 
 [deploy]
 deployment_name = "oco2"
-image_tag = "05dea6e"
-version = 2
+image_tag = "935f288"
+version = 22
 flow_file_name = "main"
 flow_name = "oco2"
-work_pool = "geodata-pool"
-data_manager_version = "0.4.0"
+work_pool = "geodata"

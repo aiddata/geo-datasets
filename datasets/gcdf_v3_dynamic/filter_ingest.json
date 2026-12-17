@@ -1,0 +1,102 @@
+{
+    "active": true,
+    "public": true,
+    "is_global": false,
+    "path": "/data/datasets/gcdf_v3_dynamic/gcdf_v301_dynamic.gpkg",
+    "type": "feature",
+    "file_extension": ".gpkg",
+    "file_mask": null,
+    "name": "gcdf_v301_dynamic",
+    "short_name": "AidData China Finance v3.01: Filtered Project Commitments",
+    "title": "Monetary value of Chinese ODA and OOF-financed development projects (GeoGCDF v3.0.1)",
+    "description": "Monetary commitment value of Chinese ODA- and OOF-financed projects from AidData's Geospatial Global Chinese Development Finance Dataset v3.0.1. These constant 2021 USD values are associated with projects from the dataset for which locations were found using OpenStreetMap (OSM).",
+    "details": "",
+    "other": {
+        "version": "v301",
+        "outcomes": {
+            "Commitment Value": "Commitment Value"
+        },
+        "filters": {
+            "Commitment Year": {
+                "display": "Commitment Year",
+                "aggregate": true,
+                "type": "range",
+                "min": 2000,
+                "max": 2021
+            },
+            "Completion Year": {
+                "display": "Completion Year",
+                "aggregate": true,
+                "type": "range",
+                "min": 2000,
+                "max": 2023
+            },
+            "Project Status": {
+                "display": "Project Status",
+                "aggregate": true,
+                "type": "categorical",
+                "categories": [
+                    "Completion",
+                    "Implementation",
+                    "Pipeline: Commitment"
+                ]
+            },
+            "Sector Name": {
+                "display": "Sector Name",
+                "aggregate": true,
+                "type": "categorical",
+                "categories": [
+                    "AGRICULTURE, FORESTRY, FISHING",
+                    "BUSINESS AND OTHER SERVICES",
+                    "COMMUNICATIONS",
+                    "DEVELOPMENTAL FOOD AID/FOOD SECURITY ASSISTANCE",
+                    "DISASTER PREVENTION AND PREPAREDNESS",
+                    "EDUCATION",
+                    "EMERGENCY RESPONSE",
+                    "ENERGY",
+                    "GENERAL BUDGET SUPPORT",
+                    "GENERAL ENVIRONMENTAL PROTECTION",
+                    "GOVERNMENT AND CIVIL SOCIETY",
+                    "HEALTH",
+                    "INDUSTRY, MINING, CONSTRUCTION",
+                    "OTHER COMMODITY ASSISTANCE",
+                    "OTHER MULTISECTOR",
+                    "OTHER SOCIAL INFRASTRUCTURE AND SERVICES",
+                    "POPULATION POLICIES/PROGRAMMES AND REPRODUCTIVE HEALTH",
+                    "RECONSTRUCTION RELIEF AND REHABILITATION",
+                    "TRADE POLICIES AND REGULATIONS",
+                    "TRANSPORT AND STORAGE",
+                    "WATER SUPPLY AND SANITATION"
+                ]
+            }
+        }
+    },
+    "variable_factor": 1,
+    "variable_description": "constant 2021 USD commitment value",
+    "processing_class": "filter_and_agg",
+    "processing_options": [
+        {
+            "function": "gcdf_v301_dynamic_filter_and_agg",
+            "short_name": "gcdfv301_filter_agg",
+            "description": "Filter projects based on user selection and aggregate total commitment values in 2021 USD",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "int"
+        }
+    ],
+    "mapped": false,
+    "citation": "Goodman, S., Zhang, S., Malik, A.A., Parks, B.C., Hall, J. 2024. AidData's Geospatial Global Chinese Development Finance Dataset. Scientific Data. https://doi.org/10.1038/s41597-024-03341-w",
+    "source_url": "https://github.com/aiddata/gcdf-geospatial-data",
+    "source_name": "AidData",
+    "license": "ODC-By-1.0 / ODbL-1.0",
+    "license_url": "https://github.com/aiddata/gcdf-geospatial-data",
+    "tags": [
+        "aiddata",
+        "china",
+        "geocoded",
+        "osm"
+    ],
+    "ingest_src": null,
+    "coverage_dependency": null
+}

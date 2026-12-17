@@ -1,12 +1,20 @@
-# change var = set to year range wanted
-# years = [ 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020 ]
-years = [ 2019, 2020 ]
+# "global1" (2000-2020, unconstrained) or "r2025a" (2015-2030); see releases.py
+release = "r2025a"
 
-# output directories
-# process_dir = /local/scr/smgoodman/TMPDIR/worldpop/population_age_sex
-process_dir =  "/sciclone/aiddata10/REU/geo/raw/worldpop/population_age_sex/tmp"
-raw_dir = "/sciclone/aiddata10/REU/geo/raw/worldpop/population_age_sex/"
-output_dir = "/sciclone/aiddata10/REU/geo/data/rasters/worldpop/population_age_sex/"
+# Comma-separated years; empty means every year of the release
+years = ""
+
+# Downloads and COGs go in a subdirectory per release
+raw_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/worldpop/population_age_sex"
+output_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/datasets/worldpop/population_age_sex"
+
+# Totals check: the members of each check year are summed and compared with
+# the release's all-ages population count COGs in count_dir
+#   global1: .../datasets/worldpop/population_counts/1km_mosaic
+#   r2025a:  .../datasets/worldpop/population_counts/1km_mosaic_r2025a
+count_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/datasets/worldpop/population_counts/1km_mosaic_r2025a"
+check_years = "2015,2020"
+check_tolerance = 0.01
 
 overwrite_download = false
 overwrite_processing = false
@@ -14,7 +22,7 @@ overwrite_processing = false
 
 [run]
 max_workers = 10
-log_dir = "/sciclone/aiddata10/REU/geo/raw/worldpop/population_age_sex/logs"
+log_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/worldpop/population_age_sex/logs"
 
 
 [repo]
@@ -25,9 +33,8 @@ directory = "datasets/worldpop_age_sex"
 
 [deploy]
 deployment_name = "worldpop_age_sex"
-image_tag = "3617c59"
-version = 3
+image_tag = "935f288"
+version = 4
 flow_file_name = "main"
 flow_name = "worldpop_age_sex"
-work_pool = "geodata-pool"
-data_manager_version = "0.4.6"
+work_pool = "geodata"

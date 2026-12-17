@@ -1,0 +1,48 @@
+{
+    "active": true,
+    "public": true,
+    "is_global": true,
+    "path": "/data/datasets/ghsl/r2023a/built_s",
+    "type": "raster",
+    "file_extension": ".tif",
+    "file_mask": "ghsl_built_s_r2023a_YYYY.tif",
+    "name": "ghsl_built_s_r2023a",
+    "short_name": "GHSL Built-up Surface",
+    "title": "Built-up Surface (GHS-BUILT-S R2023A)",
+    "description": "Built-up surface in square metres per 1km (30 arc-second) cell from the JRC Global Human Settlement Layer (GHS-BUILT-S R2023A), 1975-2030 every 5 years, estimated from Sentinel-2 and Landsat imagery. Summed over a boundary it gives the total built-up area, which tracks urban expansion. Epochs are every 5 years from 1975 to 2030; 2025 and 2030 are JRC projections, not observations.",
+    "details": "Total built-up surface (residential and non-residential). Divide by 1,000,000 for square kilometres. The flow checks each epoch's global sum against JRC's published total (within 0.1%); 2020 sums to 464,579 km2. Values unchanged from the source, written as Cloud Optimized GeoTIFFs.",
+    "processing_class": "zonal_stats",
+    "processing_options": [
+        {
+            "function": "rasterstats_default_sum",
+            "short_name": "sum",
+            "description": "Total built-up surface, m2 {{{The built-up area in square metres added up over the whole feature.}}}",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        }
+    ],
+    "other": {
+        "resolution": 0.00833
+    },
+    "variable_factor": 1,
+    "variable_description": "built-up surface (m2)",
+    "mapped": false,
+    "mappings": {},
+    "citation": "Pesaresi, M., Politis, P. (2023): GHS-BUILT-S R2023A - GHS built-up surface grid, derived from Sentinel2 composite and Landsat, multitemporal (1975-2030). European Commission, Joint Research Centre (JRC). doi:10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA. Concept and methodology: Pesaresi, M., Schiavina, M., Politis, P., Freire, S., Krasnodebska, K., Uhl, J. H., Carioli, A., et al. (2024). Advances on the Global Human Settlement Layer by Joint Assessment of Earth Observation and Population Survey Data. International Journal of Digital Earth 17(1). doi:10.1080/17538947.2024.2390454",
+    "source_url": "https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php",
+    "source_name": "European Commission, Joint Research Centre (JRC) - Global Human Settlement Layer",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "tags": [
+        "ghsl",
+        "built-up",
+        "urban",
+        "infrastructure",
+        "jrc",
+        "yearly"
+    ],
+    "ingest_src": null,
+    "coverage_dependency": null
+}

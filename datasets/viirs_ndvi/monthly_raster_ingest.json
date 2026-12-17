@@ -1,0 +1,67 @@
+{
+    "active": true,
+    "public": true,
+    "is_global": true,
+    "path": "/data/datasets/viirs_ndvi/vj113a3/monthly",
+    "type": "raster",
+    "file_extension": ".tif",
+    "file_mask": "viirs_ndvi_YYYYMM.tif",
+    "name": "viirs_ndvi_vj113a3_monthly",
+    "short_name": "VIIRS NDVI (NOAA-20, monthly)",
+    "title": "Monthly Normalized Difference Vegetation Index - NDVI (VIIRS NOAA-20)",
+    "description": "Monthly Normalized Difference Vegetation Index (NDVI) at about 1km (30 arc-seconds), from the NOAA-20 VIIRS VJ113A3 v002 monthly vegetation indices, January 2018 onward. Pixels flagged as cloud, cloud shadow or snow/ice are excluded. This series is not calibrated against the AVHRR-based NDVI dataset (1981 onward, about 5.6km); use one or the other for a time series.",
+    "details": "Monthly 1km sinusoidal tiles were masked to exclude cloud, cloud shadow and snow/ice by pixel reliability, mosaicked, and reprojected to WGS84 at 30 arc-seconds with average resampling.",
+    "processing_class": "zonal_stats",
+    "processing_options": [
+        {
+            "function": "rasterstats_default_max",
+            "short_name": "max",
+            "description": "Maximum NDVI {{{The highest NDVI found anywhere in the feature.}}}",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        },
+        {
+            "function": "rasterstats_default_mean",
+            "short_name": "mean",
+            "description": "Average NDVI {{{The average NDVI across the feature.}}}",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        },
+        {
+            "function": "rasterstats_default_min",
+            "short_name": "min",
+            "description": "Minimum NDVI {{{The lowest NDVI found anywhere in the feature.}}}",
+            "kwargs": {},
+            "active": true,
+            "public": true,
+            "result_type": "float"
+        }
+    ],
+    "other": {
+        "resolution": 0.00833
+    },
+    "variable_factor": 1,
+    "variable_description": "NDVI (unitless, -1 to 1)",
+    "mapped": false,
+    "mappings": {},
+    "citation": "Vermote, E. (2023). VIIRS/JPSS1 Vegetation Indices Monthly L3 Global 1km SIN Grid V002 [Data set]. NASA Land Processes Distributed Active Archive Center. https://doi.org/10.5067/VIIRS/VJ113A3.002",
+    "source_url": "https://doi.org/10.5067/VIIRS/VJ113A3.002",
+    "source_name": "NASA Land Processes Distributed Active Archive Center",
+    "license": "CC0-1.0",
+    "license_url": "https://lpdaac.usgs.gov",
+    "tags": [
+        "nasa",
+        "earthdata",
+        "viirs",
+        "ndvi",
+        "vegetation",
+        "environment",
+        "monthly"
+    ],
+    "ingest_src": null,
+    "coverage_dependency": null
+}

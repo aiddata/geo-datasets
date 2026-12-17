@@ -1,0 +1,30 @@
+raw_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/kummu_gdp/v4"
+output_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/datasets/kummu_gdp/v4"
+
+# Zenodo record v4 (10.5281/zenodo.18429133) and the MD5s it publishes
+zenodo_record = "18429133"
+md5_gdp_per_capita = "0aedd8d85b682f5ee84bf286300f39bb"
+md5_gdp_total = "b72337b0240006226389b048a2baa141"
+
+overwrite_download = false
+overwrite_processing = false
+
+
+[run]
+max_workers = 8
+log_dir = "/sciclone/nova/REU/geo/geoquery/staging/data/raw/kummu_gdp/v4/logs"
+
+
+[repo]
+url = "https://github.com/aiddata/geo-datasets.git"
+branch = "master"
+directory = "datasets/kummu_gdp"
+
+
+[deploy]
+deployment_name = "kummu_gdp"
+image_tag = "935f288"
+version = 1
+flow_file_name = "main"
+flow_name = "kummu_gdp"
+work_pool = "geodata"

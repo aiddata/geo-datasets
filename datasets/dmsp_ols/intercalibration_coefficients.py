@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 @author: nik | Created on Wed Feb 25 23:20:05 2015
 
@@ -178,6 +177,6 @@ COEFFICIENTS = {
 
 # reusable & stand-alone
 if __name__ == "__main__":
-    print ('Citations and coefficients for inter-satellite DMSP-OLS NightTime '
-           'Lights Time Series calibration models')
-    print CITATIONS
+    print('Citations and coefficients for inter-satellite DMSP-OLS NightTime '
+          'Lights Time Series calibration models')
+    print(CITATIONS)
