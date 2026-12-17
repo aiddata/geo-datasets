@@ -5,3 +5,4 @@ secret_*
 .mypy_cache
 .vscode/
 .env
+docs/superpowers
