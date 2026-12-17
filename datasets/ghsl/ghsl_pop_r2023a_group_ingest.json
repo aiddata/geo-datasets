@@ -1,0 +1,120 @@
+{
+    "type": "dataset_group",
+    "group": {
+        "name": "ghsl_population_r2023a",
+        "title": "Population Count (GHS-POP R2023A)",
+        "description": "Resident population per 1km (30 arc-second) cell from the JRC Global Human Settlement Layer (GHS-POP R2023A), 1975-2030 every 5 years, in total or split by Degree of Urbanisation settlement type (urban centres, urban clusters, rural areas) using GHS-SMOD R2023A. 2025 and 2030 are JRC projections.",
+        "order": {
+            "Settlement type": [
+                "All",
+                "Urban centre",
+                "Urban cluster",
+                "Rural"
+            ]
+        }
+    },
+    "defaults": {
+        "active": true,
+        "public": true,
+        "is_global": true,
+        "type": "raster",
+        "file_extension": ".tif",
+        "details": "The flow checks each epoch's global sum against JRC's published total (within 0.1%); 2020 sums to 7,840,952,947. Values converted from float64 to float32 Cloud Optimized GeoTIFFs; otherwise unchanged.",
+        "processing_class": "zonal_stats",
+        "processing_options": [
+            {
+                "function": "rasterstats_default_sum",
+                "short_name": "sum",
+                "description": "Total population {{{The population added up over the whole feature.}}}",
+                "kwargs": {},
+                "active": true,
+                "public": true,
+                "result_type": "float"
+            },
+            {
+                "function": "rasterstats_default_count",
+                "short_name": "count",
+                "description": "total count of pixels per unit of analysis",
+                "kwargs": {},
+                "active": true,
+                "public": false,
+                "result_type": "int"
+            }
+        ],
+        "other": {
+            "resolution": 0.00833
+        },
+        "variable_factor": 1,
+        "variable_description": "number of people",
+        "mapped": false,
+        "mappings": {},
+        "citation": "Schiavina, M., Freire, S., Carioli, A., MacManus, K. (2023): GHS-POP R2023A - GHS population grid multitemporal (1975-2030). European Commission, Joint Research Centre (JRC). doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE. Concept and methodology: Pesaresi, M., Schiavina, M., Politis, P., Freire, S., Krasnodebska, K., Uhl, J. H., Carioli, A., et al. (2024). Advances on the Global Human Settlement Layer by Joint Assessment of Earth Observation and Population Survey Data. International Journal of Digital Earth 17(1). doi:10.1080/17538947.2024.2390454",
+        "source_url": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+        "source_name": "European Commission, Joint Research Centre (JRC) - Global Human Settlement Layer",
+        "license": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "tags": [
+            "ghsl",
+            "population",
+            "count",
+            "urbanisation",
+            "jrc",
+            "economics",
+            "yearly"
+        ],
+        "ingest_src": null,
+        "coverage_dependency": null
+    },
+    "members": [
+        {
+            "name": "ghsl_pop_r2023a",
+            "path": "/data/datasets/ghsl/r2023a/pop",
+            "file_mask": "ghsl_pop_r2023a_YYYY.tif",
+            "title": "Population Count (GHS-POP R2023A)",
+            "short_name": "GHSL Population",
+            "description": "Resident population per 1km (30 arc-second) cell from the JRC Global Human Settlement Layer (GHS-POP R2023A), 1975-2030 every 5 years. Census populations are disaggregated to the grid using GHSL built-up layers, and totals are adjusted to UN World Population Prospects 2022. Epochs are every 5 years from 1975 to 2030; 2025 and 2030 are JRC projections, not observations.",
+            "dimensions": {
+                "Settlement type": "All"
+            }
+        },
+        {
+            "name": "ghsl_pop_urban_centre_r2023a",
+            "path": "/data/datasets/ghsl/r2023a/pop_by_smod/urban_centre",
+            "file_mask": "ghsl_pop_urban_centre_r2023a_YYYY.tif",
+            "title": "Population in urban centres (GHS-POP by GHS-SMOD, R2023A)",
+            "short_name": "GHSL Population, urban centres",
+            "description": "Resident population living in urban centres (cities: large, dense settlements), per 1km (30 arc-second) cell, from the JRC Global Human Settlement Layer (GHS-POP R2023A split by GHS-SMOD R2023A settlement type), 1975-2030 every 5 years. 2025 and 2030 are JRC projections.",
+            "details": "Derived by AidData from two JRC layers at 30 arc-seconds: each GHS-POP R2023A cell's population is assigned to the settlement type of the same GHS-SMOD R2023A cell. Urban centre is SMOD class 30; urban cluster is classes 21-23 (suburban or peri-urban, semi-dense and dense urban clusters); rural is classes 10-13 (rural clusters, low and very low density rural, water). The three add up to the total population for every epoch (checked by the flow). JRC classifies on a 1km Mollweide grid and publishes its own statistics from it, so its figures can differ slightly from these 30 arc-second sums. Cities and towns in the Degree of Urbanisation together correspond to urban centres plus urban clusters.",
+            "citation": "Schiavina, M., Freire, S., Carioli, A., MacManus, K. (2023): GHS-POP R2023A - GHS population grid multitemporal (1975-2030). European Commission, Joint Research Centre (JRC). doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE. Concept and methodology: Pesaresi, M., Schiavina, M., Politis, P., Freire, S., Krasnodebska, K., Uhl, J. H., Carioli, A., et al. (2024). Advances on the Global Human Settlement Layer by Joint Assessment of Earth Observation and Population Survey Data. International Journal of Digital Earth 17(1). doi:10.1080/17538947.2024.2390454 Settlement types from: Schiavina, M., Melchiorri, M., Pesaresi, M. (2023): GHS-SMOD R2023A - GHS settlement layers, application of the Degree of Urbanisation methodology (stage I) to GHS-POP R2023A and GHS-BUILT-S R2023A, multitemporal (1975-2030). European Commission, Joint Research Centre (JRC). doi:10.2905/A0DF7A6F-49DE-46EA-9BDE-563437A6E2BA.",
+            "dimensions": {
+                "Settlement type": "Urban centre"
+            }
+        },
+        {
+            "name": "ghsl_pop_urban_cluster_r2023a",
+            "path": "/data/datasets/ghsl/r2023a/pop_by_smod/urban_cluster",
+            "file_mask": "ghsl_pop_urban_cluster_r2023a_YYYY.tif",
+            "title": "Population in urban clusters (GHS-POP by GHS-SMOD, R2023A)",
+            "short_name": "GHSL Population, urban clusters",
+            "description": "Resident population living in urban clusters (towns, semi-dense areas and suburbs) outside urban centres, per 1km (30 arc-second) cell, from the JRC Global Human Settlement Layer (GHS-POP R2023A split by GHS-SMOD R2023A settlement type), 1975-2030 every 5 years. 2025 and 2030 are JRC projections.",
+            "details": "Derived by AidData from two JRC layers at 30 arc-seconds: each GHS-POP R2023A cell's population is assigned to the settlement type of the same GHS-SMOD R2023A cell. Urban centre is SMOD class 30; urban cluster is classes 21-23 (suburban or peri-urban, semi-dense and dense urban clusters); rural is classes 10-13 (rural clusters, low and very low density rural, water). The three add up to the total population for every epoch (checked by the flow). JRC classifies on a 1km Mollweide grid and publishes its own statistics from it, so its figures can differ slightly from these 30 arc-second sums. Cities and towns in the Degree of Urbanisation together correspond to urban centres plus urban clusters.",
+            "citation": "Schiavina, M., Freire, S., Carioli, A., MacManus, K. (2023): GHS-POP R2023A - GHS population grid multitemporal (1975-2030). European Commission, Joint Research Centre (JRC). doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE. Concept and methodology: Pesaresi, M., Schiavina, M., Politis, P., Freire, S., Krasnodebska, K., Uhl, J. H., Carioli, A., et al. (2024). Advances on the Global Human Settlement Layer by Joint Assessment of Earth Observation and Population Survey Data. International Journal of Digital Earth 17(1). doi:10.1080/17538947.2024.2390454 Settlement types from: Schiavina, M., Melchiorri, M., Pesaresi, M. (2023): GHS-SMOD R2023A - GHS settlement layers, application of the Degree of Urbanisation methodology (stage I) to GHS-POP R2023A and GHS-BUILT-S R2023A, multitemporal (1975-2030). European Commission, Joint Research Centre (JRC). doi:10.2905/A0DF7A6F-49DE-46EA-9BDE-563437A6E2BA.",
+            "dimensions": {
+                "Settlement type": "Urban cluster"
+            }
+        },
+        {
+            "name": "ghsl_pop_rural_r2023a",
+            "path": "/data/datasets/ghsl/r2023a/pop_by_smod/rural",
+            "file_mask": "ghsl_pop_rural_r2023a_YYYY.tif",
+            "title": "Population in rural areas (GHS-POP by GHS-SMOD, R2023A)",
+            "short_name": "GHSL Population, rural areas",
+            "description": "Resident population living in rural areas (rural clusters, low and very low density rural cells), per 1km (30 arc-second) cell, from the JRC Global Human Settlement Layer (GHS-POP R2023A split by GHS-SMOD R2023A settlement type), 1975-2030 every 5 years. 2025 and 2030 are JRC projections.",
+            "details": "Derived by AidData from two JRC layers at 30 arc-seconds: each GHS-POP R2023A cell's population is assigned to the settlement type of the same GHS-SMOD R2023A cell. Urban centre is SMOD class 30; urban cluster is classes 21-23 (suburban or peri-urban, semi-dense and dense urban clusters); rural is classes 10-13 (rural clusters, low and very low density rural, water). The three add up to the total population for every epoch (checked by the flow). JRC classifies on a 1km Mollweide grid and publishes its own statistics from it, so its figures can differ slightly from these 30 arc-second sums. Cities and towns in the Degree of Urbanisation together correspond to urban centres plus urban clusters.",
+            "citation": "Schiavina, M., Freire, S., Carioli, A., MacManus, K. (2023): GHS-POP R2023A - GHS population grid multitemporal (1975-2030). European Commission, Joint Research Centre (JRC). doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE. Concept and methodology: Pesaresi, M., Schiavina, M., Politis, P., Freire, S., Krasnodebska, K., Uhl, J. H., Carioli, A., et al. (2024). Advances on the Global Human Settlement Layer by Joint Assessment of Earth Observation and Population Survey Data. International Journal of Digital Earth 17(1). doi:10.1080/17538947.2024.2390454 Settlement types from: Schiavina, M., Melchiorri, M., Pesaresi, M. (2023): GHS-SMOD R2023A - GHS settlement layers, application of the Degree of Urbanisation methodology (stage I) to GHS-POP R2023A and GHS-BUILT-S R2023A, multitemporal (1975-2030). European Commission, Joint Research Centre (JRC). doi:10.2905/A0DF7A6F-49DE-46EA-9BDE-563437A6E2BA.",
+            "dimensions": {
+                "Settlement type": "Rural"
+            }
+        }
+    ]
+}

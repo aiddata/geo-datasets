@@ -6,7 +6,8 @@ One product per run, chosen with `product`:
   pop          GHS-POP resident population (float32)
   built_s      GHS-BUILT-S built-up surface, m2 (uint32)
   pop_by_smod  population split into urban centre / urban cluster / rural rasters, derived from the
-               smod and pop COGs this flow already wrote for the same epochs (not ingested yet)
+               smod and pop COGs this flow already wrote for the same epochs; ingested with pop
+               as one dataset group (ghsl_pop_r2023a_group_ingest.json)
 
 Epochs are 1975-2030 every 5 years; 2025 and 2030 are JRC projections.
 """

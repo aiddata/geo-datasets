@@ -9,13 +9,16 @@ One product per run, set with `product` in `config.toml`:
 | `product` | Source | Values | Ingest JSON |
 |---|---|---|---|
 | `smod` | GHS-SMOD R2023A V2.0 | Degree of Urbanisation class (int16, nodata -200) | `ghsl_smod_r2023a_ingest.json` (categorical) |
-| `pop` | GHS-POP R2023A V1.0 | people per cell (float32) | `ghsl_pop_r2023a_ingest.json` (sum) |
+| `pop` | GHS-POP R2023A V1.0 | people per cell (float32) | `ghsl_pop_r2023a_group_ingest.json`, member All (sum) |
 | `built_s` | GHS-BUILT-S R2023A V1.0 | built-up surface, m² per cell (uint32) | `ghsl_built_s_r2023a_ingest.json` (sum) |
-| `pop_by_smod` | derived from `smod` + `pop` | people per cell in urban centres, urban clusters, rural | none yet |
+| `pop_by_smod` | derived from `smod` + `pop` | people per cell in urban centres, urban clusters, rural | `ghsl_pop_r2023a_group_ingest.json`, three members (sum) |
 
-`pop_by_smod` downloads nothing: run `smod` and `pop` for the same epochs first. It exists so the
-team can decide later whether to offer population by urbanisation class, which GeoQuery users can't
-derive from per-boundary outputs.
+`pop_by_smod` downloads nothing: run `smod` and `pop` for the same epochs first. It gives population
+by urbanisation class, which GeoQuery users can't derive from per-boundary outputs.
+
+Population is one GeoQuery dataset group, `ghsl_population_r2023a`, with a "Settlement type"
+dimension: All (`ghsl_pop_r2023a`, the `pop` product), Urban centre, Urban cluster and Rural (the
+three `pop_by_smod` folders). Run `pop` and `pop_by_smod` for the same epochs before ingesting it.
 
 `years` limits a run to some epochs (comma-separated); empty means all twelve.
 
