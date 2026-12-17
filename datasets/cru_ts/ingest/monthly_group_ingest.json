@@ -1,0 +1,133 @@
+{
+    "type": "dataset_group",
+    "group": {
+        "name": "cru_ts_407_monthly",
+        "title": "Monthly Climate - CRU TS (v4.07)",
+        "description": "Monthly precipitation (mm) and mean temperature (°C) from the Climatic Research Unit's CRU TS v4.07, 1901-2022, at 0.5°.",
+        "order": {
+            "Variable": [
+                "Precipitation",
+                "Temperature"
+            ]
+        }
+    },
+    "defaults": {
+        "active": true,
+        "public": true,
+        "is_global": true,
+        "type": "raster",
+        "file_extension": ".tif",
+        "processing_class": "zonal_stats",
+        "other": {
+            "resolution": 0.5
+        },
+        "variable_factor": 1,
+        "mapped": false,
+        "mappings": {},
+        "citation": "Harris, I., Osborn, T.J., Jones, P. et al. Version 4 of the CRU TS monthly high-resolution gridded multivariate climate dataset. Sci Data 7, 109 (2020). https://doi.org/10.1038/s41597-020-0453-3",
+        "source_url": "https://crudata.uea.ac.uk/cru/data/hrg/",
+        "source_name": "Climate Research Unit",
+        "license": "ODbL-1.0",
+        "license_url": "https://crudata.uea.ac.uk/cru/data/hrg/",
+        "ingest_src": null,
+        "coverage_dependency": null
+    },
+    "members": [
+        {
+            "name": "cru_ts_407_pre_monthly_mean",
+            "path": "/data/datasets/cru_ts/cru_ts_4.07/monthly/pre",
+            "file_mask": "cru.pre.YYYYMM.tif",
+            "short_name": "CRU TS Precipitation (Monthly)",
+            "title": "Monthly Precipitation - CRU TS (v4.07)",
+            "description": "Monthly precipitation from Climate Research Unit (CRU) in millimeters. Version 4.07",
+            "details": "Created by extracting monthly precipitation data from CRU",
+            "processing_options": [
+                {
+                    "function": "rasterstats_default_max",
+                    "short_name": "max",
+                    "description": "Maximum precipitation {{{The highest precipitation found anywhere in the feature, in millimeters.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_mean",
+                    "short_name": "mean",
+                    "description": "Average precipitation {{{The average precipitation across the feature, in millimeters.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_min",
+                    "short_name": "min",
+                    "description": "Minimum precipitation {{{The lowest precipitation found anywhere in the feature, in millimeters.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                }
+            ],
+            "variable_description": "precipitation in millimeters",
+            "tags": [
+                "cru",
+                "precipitation",
+                "environment",
+                "monthly"
+            ],
+            "dimensions": {
+                "Variable": "Precipitation"
+            }
+        },
+        {
+            "name": "cru_ts_407_tmp_monthly_mean",
+            "path": "/data/datasets/cru_ts/cru_ts_4.07/monthly/tmp",
+            "file_mask": "cru.tmp.YYYYMM.tif",
+            "short_name": "CRU TS Temperature (Monthly)",
+            "title": "Monthly Temperature - CRU TS (v4.07)",
+            "description": "Monthly temperature from Climate Research Unit (CRU) in degrees Celsius. Version 4.07",
+            "details": "Created by extracting monthly temperature data from CRU",
+            "processing_options": [
+                {
+                    "function": "rasterstats_default_max",
+                    "short_name": "max",
+                    "description": "Maximum temperature {{{The highest temperature found anywhere in the feature, in degrees Celsius.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_mean",
+                    "short_name": "mean",
+                    "description": "Average temperature {{{The average temperature across the feature, in degrees Celsius.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                },
+                {
+                    "function": "rasterstats_default_min",
+                    "short_name": "min",
+                    "description": "Minimum temperature {{{The lowest temperature found anywhere in the feature, in degrees Celsius.}}}",
+                    "kwargs": {},
+                    "active": true,
+                    "public": true,
+                    "result_type": "float"
+                }
+            ],
+            "variable_description": "degrees Celsius",
+            "tags": [
+                "cru",
+                "temperature",
+                "environment",
+                "monthly"
+            ],
+            "dimensions": {
+                "Variable": "Temperature"
+            }
+        }
+    ]
+}

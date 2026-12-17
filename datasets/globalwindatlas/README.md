@@ -4,9 +4,10 @@ Wind resource potential at 50m from the Global Wind Atlas (Technical
 University of Denmark / World Bank Group / ESMAP, data provided by Vortex).
 Two products:
 
-- **Wind Speed** (`ws_raster_ingest.json`) — wind speed potential at 50m, m/s
-- **Power Density** (`pd_raster_ingest.json`) — wind power density potential
-  at 50m, W/m²
+- **Wind Speed** — wind speed potential at 50m, m/s
+- **Power Density** — wind power density potential, W/m²
+
+Both are ingested together as one GeoQuery dataset group (`group_ingest.json`, dimension "Variable").
 
 ## Manual download
 

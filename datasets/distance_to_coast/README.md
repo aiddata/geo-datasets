@@ -24,3 +24,7 @@ Distance to coast (on land only), measured in meters. Derived using World Vector
 ## Reference
 
 Wessel, P., and W. H. F. Smith, A Global Self-consistent, Hierarchical, High-resolution Shoreline Database, J. Geophys. Res., 101, #B4, pp. 8741-8743, 1996.
+
+## GeoQuery ingest
+
+Distance to coast and distance to water are ingested together as one GeoQuery dataset group, `datasets/distance_to_coast/gshhg_group_ingest.json` (dimension "Feature": Coast; Coast, rivers and lakes).

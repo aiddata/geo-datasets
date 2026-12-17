@@ -4,6 +4,7 @@
         "name": "ghsl_population_r2023a",
         "title": "Population Count (GHS-POP R2023A)",
         "description": "Resident population per 1km (30 arc-second) cell from the JRC Global Human Settlement Layer (GHS-POP R2023A), 1975-2030 every 5 years, in total or split by Degree of Urbanisation settlement type (urban centres, urban clusters, rural areas) using GHS-SMOD R2023A. 2025 and 2030 are JRC projections.",
+        "citation": "Schiavina, M., Freire, S., Carioli, A., MacManus, K. (2023): GHS-POP R2023A - GHS population grid multitemporal (1975-2030). European Commission, Joint Research Centre (JRC). doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE. Concept and methodology: Pesaresi, M., Schiavina, M., Politis, P., Freire, S., Krasnodebska, K., Uhl, J. H., Carioli, A., et al. (2024). Advances on the Global Human Settlement Layer by Joint Assessment of Earth Observation and Population Survey Data. International Journal of Digital Earth 17(1). doi:10.1080/17538947.2024.2390454 Settlement types from: Schiavina, M., Melchiorri, M., Pesaresi, M. (2023): GHS-SMOD R2023A - GHS settlement layers, application of the Degree of Urbanisation methodology (stage I) to GHS-POP R2023A and GHS-BUILT-S R2023A, multitemporal (1975-2030). European Commission, Joint Research Centre (JRC). doi:10.2905/A0DF7A6F-49DE-46EA-9BDE-563437A6E2BA.",
         "order": {
             "Settlement type": [
                 "All",
