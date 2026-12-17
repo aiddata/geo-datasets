@@ -56,7 +56,7 @@
                     "description": "Highest CH4 {{{The highest yearly CH4 value of any grid cell in the feature, in ppbv. Picks out hotspots.}}}",
                     "kwargs": {},
                     "active": true,
-                    "public": false,
+                    "public": true,
                     "result_type": "float"
                 },
                 {
